@@ -1,0 +1,58 @@
+[
+  {
+    "id": "code-01",
+    "category": "code-design",
+    "path": "code-design/principles.md",
+    "question": "How do I judge whether code, or a coding convention, is easy enough to understand and change, for people and for agents?",
+    "terms": ["readability", "comprehension", "cognitive load", "complexity", "context", "agent context", "token cost", "scattered code", "bloated code", "code review", "convention"],
+    "applies_when": "Judging whether a convention, abstraction or layout makes a change easier or harder to understand, reviewing code for complexity, or weighing how code is organised for human reviewers and coding agents."
+  },
+  {
+    "id": "code-02",
+    "category": "code-design",
+    "path": "code-design/principles.md",
+    "question": "How should a main file, route handler or orchestrator be written, and when is a helper function worth extracting?",
+    "terms": ["entry point", "main file", "route handler", "controller", "orchestrator", "workflow", "extract function", "inline function", "helper function", "long function", "nested conditionals", "regular expression", "loop", "forwarding wrapper"],
+    "applies_when": "Writing or reviewing a main file, request handler or orchestrating function, deciding whether to extract a step into a function or module, or deciding whether to remove a function that only forwards a call."
+  },
+  {
+    "id": "code-03",
+    "category": "code-design",
+    "path": "code-design/principles.md",
+    "question": "Where should related material live and when should it move into another file?",
+    "terms": ["locality", "repository layout", "file organisation", "cohesion", "folder structure", "directory structure", "one function per file", "file size", "split a file", "utils folder", "shared code", "group by type", "feature folders"],
+    "applies_when": "Choosing a directory structure, locating supporting material, splitting a module or reviewing a proposed extraction, including deciding where documentation should sit relative to the decision it explains."
+  },
+  {
+    "id": "code-04",
+    "category": "code-design",
+    "path": "code-design/principles.md",
+    "question": "How many layers of indirection are too many between an entry point and the code that does the work?",
+    "terms": ["abstraction depth", "indirection", "layers", "wrappers", "call chain", "hops", "tracing", "deep module", "forwarding function", "over-abstraction", "delegation"],
+    "applies_when": "Adding or reviewing a wrapper, layer, adapter or delegating class, tracing how an operation reaches the code that executes it, or judging whether an abstraction is worth the extra step it adds."
+  },
+  {
+    "id": "code-05",
+    "category": "code-design",
+    "path": "code-design/principles.md",
+    "question": "How should I name a function so a caller knows what it does and what else it touches?",
+    "terms": ["naming", "function names", "method names", "side effects", "state change", "mutation", "I/O", "network call", "database access", "file access", "misleading name", "long names"],
+    "applies_when": "Naming or renaming a function, method or command, reviewing a name for hidden writes, network calls or other external effects, or weighing a long descriptive name against a short one."
+  },
+  {
+    "id": "code-06",
+    "category": "code-design",
+    "path": "code-design/principles.md",
+    "question": "How should a function get the dependencies, configuration and state it needs?",
+    "terms": ["dependency injection", "global state", "singleton", "implicit context", "configuration", "environment variables", "hidden dependencies", "typed arguments", "static analysis", "parameters", "dynamic lookup"],
+    "applies_when": "Passing configuration, clients or state into a function or class, reviewing use of globals, singletons, context objects, environment lookups or run-time lookup, or deciding how to make an operation's inputs visible."
+  },
+  {
+    "id": "code-07",
+    "category": "code-design",
+    "path": "code-design/principles.md",
+    "question": "When should I write a comment, and what should I try first?",
+    "terms": ["comments", "code comments", "docstrings", "documentation comments", "interface comments", "commenting", "explain code", "regex explanation", "complex algorithm", "self-documenting code", "API documentation"],
+    "applies_when": "Deciding whether to add, keep or remove a comment, reviewing comments in a change, explaining a difficult algorithm or pattern, or documenting something a caller must do that the interface does not show."
+  }
+]
