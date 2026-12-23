@@ -76,7 +76,7 @@ Editorial example. A shipping calculator assumes every line item is a physical p
 
 ### Position
 
-Delete superseded internal code once the replacement works and every caller has moved. Version control preserves the history. This answer concerned code whose callers are known and controlled.
+Delete superseded internal code once the replacement works and every caller has moved. Version control preserves the history. This applies to code whose callers are known and controlled.
 
 ### Reasoning
 
@@ -86,7 +86,7 @@ The condition is what makes immediate deletion safe. The replacement must work a
 
 ### Scope and limits
 
-The position covers code whose callers are known and controlled. Unknown external consumers fall outside the condition the owner stated. This section does not decide what to do about them, and the owner's answer should not be stretched to cover them.
+The position covers code whose callers are known and controlled. Unknown external consumers fall outside the condition the owner stated. This section does not decide what to do about them, and the position should not be stretched to cover them.
 
 A language-level `public` modifier alone does not settle whether outside callers exist. Editorial reading: the modifier says what the language allows other code to call. It does not say who the callers are. A public method in an application that only the owner's team builds and deploys may have none outside it. A public method in a library that other projects install may have many. The test is whether every caller is known and controlled, and not how the code is declared.
 
@@ -94,11 +94,11 @@ The two other conditions are part of the position and are not optional. If the r
 
 ### Illustration
 
-Editorial example. A team replaces `legacy_export` with `export_report`. It moves every handler that called the old function, confirms that the application is deployed only by the team and that nothing outside the repository imports the old function, and deletes it in the same change. The history keeps it. Now take a client library whose `parse` function is public and installed by projects the maintainers have never seen. The modifier does not say who calls it. The position was given for known and controlled callers, so it does not settle this case. The example sets no rule for libraries.
+Editorial example. A team replaces `legacy_export` with `export_report`. It moves every handler that called the old function, confirms that the application is deployed only by the team and that nothing outside the repository imports the old function, and deletes it in the same change. The history keeps it. Now take a client library whose `parse` function is public and installed by projects the maintainers have never seen. The modifier does not say who calls it. The position applies to known and controlled callers, so it does not settle this case. The example sets no rule for libraries.
 
 ### Basis
 
-**Owner.** The position, including immediate deletion once the replacement works and every caller has moved, the role of version control and the limit that the answer concerned code whose callers are known and controlled.
+**Owner.** The position, including immediate deletion once the replacement works and every caller has moved, the role of version control and the limit that it applies to code whose callers are known and controlled.
 
 **Source.** [Fowler, Published Interface](https://martinfowler.com/bliki/PublishedInterface.html), final two paragraphs, distinguishes callers under the maintainer's control from callers outside it.
 
