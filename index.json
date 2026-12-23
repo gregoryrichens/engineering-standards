@@ -54,5 +54,29 @@
     "question": "When should I write a comment, and what should I try first?",
     "terms": ["comments", "code comments", "docstrings", "documentation comments", "interface comments", "commenting", "explain code", "regex explanation", "complex algorithm", "self-documenting code", "API documentation"],
     "applies_when": "Deciding whether to add, keep or remove a comment, reviewing comments in a change, explaining a difficult algorithm or pattern, or documenting something a caller must do that the interface does not show."
+  },
+  {
+    "id": "refactor-01",
+    "category": "refactoring",
+    "path": "refactoring/principles.md",
+    "question": "Should I extract this repeated code into something shared, or is it fine to leave the copies?",
+    "terms": ["duplication", "duplicated code", "repeated code", "copy and paste", "copy-paste", "DRY", "shared helper", "shared code", "extract shared logic", "similar code", "code reuse", "premature abstraction", "forwarding wrapper"],
+    "applies_when": "Noticing the same logic in more than one place, deciding whether to pull it into a shared function or module or leave the copies, or reviewing a proposed helper for repeated code that may only look alike or only forward a call."
+  },
+  {
+    "id": "refactor-02",
+    "category": "refactoring",
+    "path": "refactoring/principles.md",
+    "question": "I keep adding special cases for edge cases. Should I add another, or is the design wrong?",
+    "terms": ["edge case", "special case", "workaround", "hack", "boolean flag", "extra flag", "brittle code", "patch on patch", "growing if-statements", "exceptions to the rule", "redesign", "wrong model", "over-engineering", "speculative generality"],
+    "applies_when": "About to add yet another special case, flag or exception to code that has already needed several, deciding whether to patch or reconsider the underlying model, or weighing a general mechanism against evidence of repeated failures."
+  },
+  {
+    "id": "refactor-03",
+    "category": "refactoring",
+    "path": "refactoring/principles.md",
+    "question": "Should I delete the old implementation once the new one works, or keep it?",
+    "terms": ["dead code", "old implementation", "legacy code", "superseded code", "deprecated", "delete", "remove old code", "migration", "keep as fallback", "commented-out code", "public method", "backwards compatibility", "breaking change", "external consumers"],
+    "applies_when": "Replacing an implementation and deciding whether to remove the old one, reviewing leftover or unused code after a migration, or judging whether anyone outside the codebase might still call code that is declared public."
   }
 ]

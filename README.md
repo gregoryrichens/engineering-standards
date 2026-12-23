@@ -5,6 +5,7 @@ Each standard is a decision the owner has made about how to build software. It c
 ## Domains
 
 - [code-design](code-design/principles.md): `code-01` to `code-07`. Reader context, entry points, locality, abstraction depth, naming, explicit data flow and comments.
+- [refactoring](refactoring/principles.md): `refactor-01` to `refactor-03`. Sharing repeated code, repeated special cases and deleting superseded code.
 
 ## Finding a decision
 
