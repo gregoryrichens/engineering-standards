@@ -14,9 +14,9 @@ When the same logic exists in several places, anyone who changes it has to find 
 
 Sharing also has a cost, because a reader then has to leave the code they are in and open the shared function to see what it does. That is worth it for a long calculation, but not for a line or two that they could have understood at a glance.
 
-Once you have decided to share something, two authors suggest how to shape it. John Ousterhout, in *A Philosophy of Software Design*, separates an interface that handles many uses from one padded with features for needs nobody has yet. He argues that a shared operation should make today's uses simpler, so build it from what the existing copies do, and leave out options that no caller needs.
+Build the shared version from what the existing copies already do. John Ousterhout, in *A Philosophy of Software Design*, argues that a shared operation should make the code that uses it today simpler. Leave out options for callers that don't exist yet, because everyone who uses the shared version would have to read past them.
 
-Martin Fowler's Move Function refactoring gives an example of where shared logic belongs. In it, overdraft behaviour moves from the account to the account's type, so the behaviour sits with the thing it is about. If the logic you are about to share already has a natural home like that, put it there. You may not need a new helper at all. See [code-03](../code-design/principles.md#code-03) for keeping related code together.
+Put the shared version with the part of the program it is about. Martin Fowler gives the example of overdraft rules in banking code, which he moves out of the code for an account and into the code for the account's type. In the same way, if your project already has a module for billing, a shared billing rule belongs there, not in a new helper file. See [code-03](../code-design/principles.md#code-03) for keeping related code together.
 
 ### Scope and limits
 
@@ -36,7 +36,7 @@ Editorial example. Three services each contain their own version of the rule for
 
 **Source.** Ousterhout, [§6.1, p. 40](https://web.stanford.edu/~ouster/cgi-bin/aposd2ndEdExtract.pdf#page=4) and [§6.5, p. 44](https://web.stanford.edu/~ouster/cgi-bin/aposd2ndEdExtract.pdf#page=8), separates how general an interface is from adding speculative features, and says a common operation should make today's uses easier. [Fowler, Move Function](https://refactoring.com/catalog/moveFunction.html) shows overdraft behaviour moving from an account to its type.
 
-**Editorial inference.** The comparison between changing several copies and reading one shared function is this repository's explanation of the owner's decision. The advice on where to put shared code, when similar code should stay separate and when a wrapper is not worth having is also this repository's interpretation.
+**Editorial inference.** The comparison between changing several copies and reading one shared function is this repository's explanation of the owner's decision. The advice on leaving out unused options, where to put shared code, when similar code should stay separate and when a wrapper is not worth having is also this repository's interpretation.
 
 ## refactor-02
 
@@ -50,7 +50,7 @@ Code is built on assumptions about the situations it will handle, and an edge ca
 
 This differs from the usual warning against generalising too early. Google's code review guidance tells reviewers to watch for over-engineering, meaning flexibility built for needs nobody has shown. Repeated brittle special cases are a different signal, because the failures have already happened. Changing the structure then answers something you have seen in the code, and not something you have guessed might come.
 
-John Ousterhout gives an example from a text editor. If the code uses a separate flag to record that nothing is selected, every place that checks the flag needs an extra branch. The useful question is whether the way the code normally represents a selection can already express "nothing selected". If it can, the flag and all its branches can go. For a recurring exception, this suggests trying a simpler model before adding another flag.
+Sometimes the special case disappears once the data is represented differently. John Ousterhout gives the example of a text editor that uses a separate flag to record that nothing is selected, so the code needs extra branches to check the flag. Suppose the editor stores a selection as a start and an end position. A selection that starts and ends in the same place already means that nothing is selected, so the flag and its branches can go. Look for a change like that before you add another flag.
 
 ### Scope and limits
 
@@ -70,7 +70,7 @@ Editorial example. A shipping calculator assumes every line item is a physical p
 
 **Source.** [Google, What to look for in a code review, Over-engineering](https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/reviewer/looking-for.md#L54-L61) cautions against generalising for imagined future needs. Ousterhout, [§6.8, pp. 48–49](https://web.stanford.edu/~ouster/cgi-bin/aposd2ndEdExtract.pdf#page=12), examines the extra branches created by a separate flag for the absence of a text selection.
 
-**Editorial inference.** Neither source discusses repeated special cases as a sign of a wrong design. This repository draws that connection to explain the owner's decision. The advice to keep special cases that reflect a real business difference is also this repository's interpretation.
+**Editorial inference.** Neither source discusses repeated special cases as a sign of a wrong design. This repository draws that connection to explain the owner's decision. The advice to keep special cases that reflect a real business difference is also this repository's interpretation. The start and end positions are our illustration of how the text editor's flag could be avoided.
 
 ## refactor-03
 
@@ -92,7 +92,7 @@ The `public` modifier tells you what the language lets other code call, and not 
 
 ### Illustration
 
-Editorial example. A team replaces `legacy_export` with `export_report`. It moves every handler that called the old function, confirms that only the team deploys the application and that nothing outside the repository imports `legacy_export`, and deletes the old function in the same change. The history keeps it if anyone needs it. A client library is a different case. If its public `parse` function is used by projects the maintainers have never seen, they cannot tell when every caller has moved, so this principle does not settle whether to delete it.
+Editorial example. A team replaces `legacy_export` with `export_report`. It moves every handler that called the old function, confirms that only the team deploys the application and that nothing outside the repository imports `legacy_export`, and deletes the old function in the same change. A client library is a different case. If its public `parse` function is used by projects the maintainers have never seen, they cannot tell when every caller has moved, so this principle does not settle whether to delete it.
 
 ### Basis
 
