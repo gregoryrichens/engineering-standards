@@ -20,11 +20,11 @@ Martin Fowler's Move Function refactoring gives an example of where shared logic
 
 ### Scope and limits
 
-The owner gave no figure for how many lines or copies make duplication substantial, so decide case by case from how much logic is involved and how many places hold it. The line count in [code-03](../code-design/principles.md#code-03) says when to split a file into several. It does not measure duplication, so don't use it here.
+Decide case by case, from how much logic is repeated and how many places hold it. The line count in [code-03](../code-design/principles.md#code-03) is about when to split a file, so don't use it to measure duplication.
 
 Share code only when the copies do the same thing for the same reason, so that a change to one should also reach the others. Two pieces of code that have the same name or look alike but follow different rules should stay separate. If you join them, a change to one rule would also change the other, or the shared code would need switches to tell them apart.
 
-Don't extract a function that only passes a call on to another function. It adds a name for the reader to learn and hides nothing, because they have to open it to find that out. The same goes for a snippet of a line or two: callers end up reading a wrapper and then the snippet. [code-02](../code-design/principles.md#code-02) covers forwarding wrappers and [code-04](../code-design/principles.md#code-04) covers how many layers a reader should have to cross. Extraction does pay off when several copies carry out one responsibility, because the new name then stands for something a reader would otherwise have to work out from each copy.
+Don't extract a function that only passes a call on to another function, because the reader has one more thing to open and learns nothing from it. The same goes for a snippet of a line or two. [code-02](../code-design/principles.md#code-02) covers forwarding wrappers and [code-04](../code-design/principles.md#code-04) covers how many layers a reader should have to cross.
 
 ### Illustration
 
@@ -32,11 +32,11 @@ Editorial example. Three services each contain their own version of the rule for
 
 ### Basis
 
-**Owner.** The position: share substantial duplicated logic, let small snippets repeat, and judge by how much logic is involved. The owner gave no number for what counts as substantial.
+**Owner.** The position: share substantial duplicated logic, let small snippets repeat, and judge by how much logic is involved.
 
 **Source.** Ousterhout, [§6.1, p. 40](https://web.stanford.edu/~ouster/cgi-bin/aposd2ndEdExtract.pdf#page=4) and [§6.5, p. 44](https://web.stanford.edu/~ouster/cgi-bin/aposd2ndEdExtract.pdf#page=8), separates how general an interface is from adding speculative features, and says a common operation should make today's uses easier. [Fowler, Move Function](https://refactoring.com/catalog/moveFunction.html) shows overdraft behaviour moving from an account to its type.
 
-**Editorial inference.** These parts are this repository's own reasoning, not the owner's or the authors': weighing the cost of changing several copies against the cost of reading one shared function; using Ousterhout to build the shared code only from what the copies do; reading Fowler's example as "put shared logic with the thing it is about"; the requirement that copies do the same thing for the same reason; and the advice on forwarding wrappers.
+**Editorial inference.** The comparison between changing several copies and reading one shared function is this repository's explanation of the owner's decision. The advice on where to put shared code, when similar code should stay separate and when a wrapper is not worth having is also this repository's interpretation.
 
 ## refactor-02
 
@@ -58,7 +58,7 @@ Act on special cases that have already happened and keep breaking things. A gues
 
 Some special cases are correct. If the business really treats one kind of customer or product differently, the special case is the right model, and removing it would introduce an error. The investigation may well conclude that, and then you keep the case.
 
-The owner has not said how many special cases are too many, or what the better model should look like. Judge "increasingly brittle" from the code in front of you: look at whether new cases break old ones, or whether each one is harder to add than the last.
+There is no fixed number of special cases that is too many. Look at whether new cases break old ones, and whether each one is harder to add than the last.
 
 ### Illustration
 
@@ -70,7 +70,7 @@ Editorial example. A shipping calculator assumes every line item is a physical p
 
 **Source.** [Google, What to look for in a code review, Over-engineering](https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/reviewer/looking-for.md#L54-L61) cautions against generalising for imagined future needs. Ousterhout, [§6.8, pp. 48–49](https://web.stanford.edu/~ouster/cgi-bin/aposd2ndEdExtract.pdf#page=12), examines the extra branches created by a separate flag for the absence of a text selection.
 
-**Editorial inference.** These parts are this repository's own reasoning: treating repeated brittle exceptions as observed evidence that the model may be wrong, and setting that against Google's caution about imagined needs; turning Ousterhout's example into the question of whether the normal representation can already express the edge condition; and the point that genuine business distinctions stay.
+**Editorial inference.** Neither source discusses repeated special cases as a sign of a wrong design. This repository draws that connection to explain the owner's decision. The advice to keep special cases that reflect a real business difference is also this repository's interpretation.
 
 ## refactor-03
 
@@ -86,15 +86,13 @@ Delete only when two things are true: the replacement works, and every caller ha
 
 ### Scope and limits
 
-This applies when every caller is known and controlled, as with an internal module used only by your own team's services. If the code may have callers you cannot see, such as projects that install your library, the owner's decision does not cover it and neither do the sources, which say nothing about what to do. Decide that case separately.
+This applies when you know and control every caller, as with an internal module used only by your own team's services. If projects you can't see may use the code, such as those that install your library, this principle does not tell you whether to delete it. Raise that case with the owner.
 
 The `public` modifier tells you what the language lets other code call, and not who does call it. A public method in an application that only your team builds and deploys may have no callers outside it, while a public method in a library that other projects install may have many. So decide by finding out who the callers are, and not by how the code is declared.
 
-Both conditions in the position apply. If the replacement does not work yet, or a caller has not moved, keep the old code.
-
 ### Illustration
 
-Editorial example. A team replaces `legacy_export` with `export_report`. It moves every handler that called the old function, confirms that only the team deploys the application and that nothing outside the repository imports `legacy_export`, and deletes the old function in the same change. The history keeps it if anyone needs it. A public `parse` function in a client library that projects the maintainers have never seen have installed is a different case. The maintainers cannot tell who calls it, so this principle gives them no answer.
+Editorial example. A team replaces `legacy_export` with `export_report`. It moves every handler that called the old function, confirms that only the team deploys the application and that nothing outside the repository imports `legacy_export`, and deletes the old function in the same change. The history keeps it if anyone needs it. A client library is a different case. If its public `parse` function is used by projects the maintainers have never seen, they cannot tell when every caller has moved, so this principle does not settle whether to delete it.
 
 ### Basis
 
@@ -102,4 +100,4 @@ Editorial example. A team replaces `legacy_export` with `export_report`. It move
 
 **Source.** [Fowler, Published Interface](https://martinfowler.com/bliki/PublishedInterface.html), final two paragraphs, separates callers under the maintainer's control from callers outside it. It supports the need to check who the callers are, but not the decision to delete straight after migration, which is the owner's.
 
-**Editorial inference.** These parts are this repository's own reasoning: that keeping a second path costs readers attention; that unknown external consumers fall outside the condition the owner stated; and that a language-level `public` modifier alone cannot show whether outside callers exist. Neither the sources nor the owner say what to do about unknown consumers.
+**Editorial inference.** The explanation of what an unused second version costs the reader is this repository's own. So is the advice that `public` alone does not show whether outside callers exist.
