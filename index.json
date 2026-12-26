@@ -78,5 +78,13 @@
     "question": "Should I delete the old implementation once the new one works, or keep it?",
     "terms": ["dead code", "old implementation", "legacy code", "superseded code", "deprecated", "delete", "remove old code", "migration", "keep as fallback", "commented-out code", "public method", "backwards compatibility", "breaking change", "external consumers"],
     "applies_when": "Replacing an implementation and deciding whether to remove the old one, reviewing leftover or unused code after a migration, or judging whether anyone outside the codebase might still call code that is declared public."
+  },
+  {
+    "id": "dependencies-01",
+    "category": "dependencies",
+    "path": "dependencies/principles.md",
+    "question": "Should I use a library for this or write it myself, and how do I judge whether a library is safe to depend on?",
+    "terms": ["library", "package", "third-party code", "dependency", "npm", "PyPI", "build or buy", "reinvent the wheel", "popular package", "stars", "downloads", "abandoned", "unmaintained", "vulnerability", "security advisory", "CVE", "transitive dependency", "Scorecard"],
+    "applies_when": "Choosing between an existing library and writing the code yourself, comparing candidate packages, judging whether a popular or rarely updated package is safe to adopt, or checking a package and the packages it depends on for known vulnerabilities."
   }
 ]
