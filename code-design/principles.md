@@ -22,7 +22,7 @@ Having fewer lines or fewer files doesn't always help. A short file that sends t
 
 The cost to agents is the owner's judgement and hasn't been measured, so don't use this principle to claim a saving in tokens, time or money.
 
-When a later principle covers a specific choice, such as entry points, file layout, naming or comments, follow that one. Use this principle for the cases the others don't reach.
+The later principles in this file cover specific choices, such as entry points, file layout, naming and comments. Follow those first, and use this one when none of them answers your question.
 
 ### Illustration
 
@@ -84,7 +84,7 @@ Splitting a file only because it is long can make the code harder to understand.
 
 Keeping files in the same folder isn't enough if each one has the same decision written into it. D. L. Parnas shows this with a program that builds a keyword index. In his first design, several stages depend on how a line of text is stored, so changing the storage means changing all of them. When one module handles the storage and the others ask it for the lines they need, the others keep working. When you decide where code belongs, ask what else would have to change if a decision changed, and keep that decision in one place.
 
-This is also why code that several domains depend on should be extracted. If each domain has its own copy of a decision, they all have to change together.
+This is also a good reason to extract code that several domains depend on. If each domain has its own copy of a decision, they all have to change together.
 
 The owner applies the same idea to this repository's documentation. The explanation of a source sits next to the decision it informs. A longer discussion goes into that domain's `references` folder only when the extra detail would bury the rule, and the conclusion stays with the principle.
 
@@ -102,11 +102,11 @@ Editorial example. A checkout feature keeps its handler, its validation and its 
 
 ### Basis
 
-**Owner.** The position, including the approximate 150–200 line range and the point that crossing it forces no split. The owner supplied the range, and no outside study supports it. The owner also decided that this repository's documentation follows the same locality.
+**Owner.** The position, including the approximate 150–200 line range and the point that crossing it forces no split. The owner supplied the range, and no outside study supports it. The owner applies the same rule to this repository's documentation.
 
-**Source.** [Ousterhout, 2nd ed., §§9.8–9.9, p. 76](https://web.stanford.edu/~ouster/cgi-bin/aposd2ndEdExtract.pdf#page=14) weighs the cost of learning several tightly coupled functions against reading one cohesive implementation, and shows that splitting by length alone can increase total complexity. His discussion is about functions and modules. [Parnas, pp. 1054–1056](https://doi.org/10.1145/361598.361623), "What Is Modularization?", "Changeability" and "Comprehensibility", shows a storage change spreading through several stages that share a representation, and a single owning module preventing it.
+**Source.** [Ousterhout, 2nd ed., §§9.8–9.9, p. 76](https://web.stanford.edu/~ouster/cgi-bin/aposd2ndEdExtract.pdf#page=14) weighs the cost of learning several tightly coupled functions against reading one cohesive implementation, and shows that splitting by length alone can increase total complexity. He was writing about functions and modules, and this repository applies the argument to files. [Parnas, pp. 1054–1056](https://doi.org/10.1145/361598.361623), "What Is Modularization?", "Changeability" and "Comprehensibility", shows a storage change spreading through several stages that share a representation, and a single owning module preventing it.
 
-**Editorial inference.** Applying Ousterhout's argument to file layout, reading Parnas's test as the meaning of "together", and the account of what counts as genuine sharing are this repository's interpretation.
+**Editorial inference.** Reading Parnas's test as the meaning of "together" and the account of what counts as genuine sharing are this repository's interpretation.
 
 ## code-04
 
@@ -168,7 +168,7 @@ Editorial example. A function named `generate_receipt` builds a receipt and also
 
 **Source.** [Google, What to look for in a code review, Naming](https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/reviewer/looking-for.md#L82-L86) balances a complete description of what an item does against the cost of reading its name.
 
-**Editorial inference.** Reading the owner's position as the part of that trade-off that cannot be given up, and relating it to the balance that applies to other detail, is this repository's interpretation.
+**Editorial inference.** Treating state changes and external access as the part of a name that can't be shortened away is this repository's reading of the owner's position. So is the advice to leave out other details unless the caller needs them.
 
 ## code-06
 
@@ -230,4 +230,4 @@ Editorial example. A name can show that a function reserves stock. If the caller
 
 **Source.** [Google, What to look for in a code review, Comments](https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/reviewer/looking-for.md#L88-L105) encourages simplification, reserves comments mainly for information code can't express, allows explanations of difficult algorithms or regular expressions, and separates interface documentation from implementation commentary. [Ousterhout, 2nd ed., §12.6, p. 100](https://web.stanford.edu/~ouster/cgi-bin/aposd2ndEdExtract.pdf#page=16) argues that a good interface comment can save a caller from reading a method's body, and that putting a whole contract into a name can make code harder to read.
 
-**Editorial inference.** The point that a precise boundary comment can cost less context than reading the implementation, and so passes the owner's test, is this repository's interpretation. It follows from the owner's test and from code-01, and neither source states it.
+**Editorial inference.** The point that a precise boundary comment can cost less context than reading the implementation, and so passes the owner's test, is this repository's interpretation. Neither source states it.
