@@ -78,5 +78,13 @@
     "question": "Should I delete the old implementation once the new one works, or keep it?",
     "terms": ["dead code", "old implementation", "legacy code", "superseded code", "deprecated", "delete", "remove old code", "migration", "keep as fallback", "commented-out code", "public method", "backwards compatibility", "breaking change", "external consumers"],
     "applies_when": "Replacing an implementation and deciding whether to remove the old one, reviewing leftover or unused code after a migration, or judging whether anyone outside the codebase might still call code that is declared public."
+  },
+  {
+    "id": "distribution-01",
+    "category": "distributed-systems",
+    "path": "distributed-systems/principles.md",
+    "question": "A payment request timed out or I never got a response. Should I retry it, and what should I tell the user?",
+    "terms": ["payment timeout", "retry payment", "double charge", "duplicate charge", "charged twice", "idempotency key", "idempotent request", "unknown outcome", "lost response", "network timeout", "payment provider", "payment gateway", "automatic retries", "SDK retries", "pending payment", "payment status", "reconciliation", "transaction rollback", "serialization failure", "remote side effect"],
+    "applies_when": "Handling a payment, or another call to an outside service, that timed out, lost its connection or crashed before reporting a result, deciding whether to send it again, choosing what the user sees in the meantime, or relying on idempotency keys or a client library's automatic retries to prevent a duplicate."
   }
 ]
