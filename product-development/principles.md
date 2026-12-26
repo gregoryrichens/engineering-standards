@@ -72,7 +72,7 @@ Editorial example. A team is building an expenses tool for one finance departmen
 
 **Source.** The [US Digital Services Playbook, play 4, opening and checklist items 1–2](https://github.com/usds/playbook/blob/f5d71f1939efe87db9f0be414bcfa7c489e01c19/_plays/04.md#L6-L10), ties early delivery to feedback while there is still time to adjust the service. The playbook also sets a three-month target. That target is the playbook's and is not part of the owner's decision.
 
-**Editorial inference.** The test that a user can complete the intended task and reveal a mistaken assumption is this repository's way of saying what "in use" means. The remarks on what planning can and cannot reveal, and on how much "responsibly" requires, are also this repository's interpretation.
+**Editorial inference.** The test that a user can complete the intended task and reveal a mistaken assumption is this repository's way of saying what "in use" means. The explanation of why wrong assumptions stay hidden, and the advice on how much to settle before starting, are also this repository's interpretation.
 
 ## product-03
 
