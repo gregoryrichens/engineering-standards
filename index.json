@@ -78,5 +78,13 @@
     "question": "Should I delete the old implementation once the new one works, or keep it?",
     "terms": ["dead code", "old implementation", "legacy code", "superseded code", "deprecated", "delete", "remove old code", "migration", "keep as fallback", "commented-out code", "public method", "backwards compatibility", "breaking change", "external consumers"],
     "applies_when": "Replacing an implementation and deciding whether to remove the old one, reviewing leftover or unused code after a migration, or judging whether anyone outside the codebase might still call code that is declared public."
+  },
+  {
+    "id": "architecture-01",
+    "category": "architecture",
+    "path": "architecture/principles.md",
+    "question": "Which module or domain boundaries should I draw before I start building, and which should I leave until the code shows I need them?",
+    "terms": ["module boundaries", "domain boundaries", "bounded context", "decomposition", "modularisation", "information hiding", "hidden decision", "premature abstraction", "speculative module", "interface promise", "leaky abstraction", "anticorruption layer", "upstream and downstream", "ports and adapters", "adapter", "deployment topology"],
+    "applies_when": "Dividing a new system or feature into parts, deciding whether to create or split a module, reviewing an interface for promises its callers don't need, or deciding whether to translate between two areas or put an adapter around a technology."
   }
 ]
