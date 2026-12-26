@@ -24,7 +24,6 @@ Rare failures with serious consequences can still deserve their own test. If an 
 
 This principle sets no coverage target. A coverage percentage shows which lines the tests ran, but not whether the tests would catch a defect in them, so a high number doesn't show that a feature is well tested.
 
-
 ### Illustration
 
 Editorial example. A team is building a checkout. They write tests that go through the flow a customer follows: add an item, enter an address, pay and see the confirmation. These tests fail when any step stops working for the customer, and they still pass when the team renames internal functions or changes how the total is calculated, provided the customer sees the same result. The team does not add a test for each unusual way a postcode might be typed, because none of them tells them more about whether customers can check out. They do add one test that a payment which fails part-way never charges the customer twice, because that failure is rare and costly for the customer.
