@@ -102,5 +102,13 @@
     "question": "What should we plan for after the first release, and how do we keep the plan useful as we learn?",
     "terms": ["roadmap", "product roadmap", "backlog", "next milestone", "improvements", "new features", "existing features", "regression", "existing user journeys", "incremental delivery", "release plan", "re-planning"],
     "applies_when": "Planning the work that follows a first release, deciding whether a milestone improves existing features or adds new ones, protecting journeys users already rely on, or revising a roadmap after early feedback."
+  },
+  {
+    "id": "architecture-01",
+    "category": "architecture",
+    "path": "architecture/principles.md",
+    "question": "Which module or domain boundaries should I draw before I start building, and which should I leave until the code shows I need them?",
+    "terms": ["module boundaries", "domain boundaries", "bounded context", "decomposition", "modularisation", "information hiding", "hidden decision", "premature abstraction", "speculative module", "interface promise", "leaky abstraction", "anticorruption layer", "upstream and downstream", "ports and adapters", "adapter", "deployment topology"],
+    "applies_when": "Dividing a new system or feature into parts, deciding whether to create or split a module, reviewing an interface for promises its callers don't need, or deciding whether to translate between two areas or put an adapter around a technology."
   }
 ]
