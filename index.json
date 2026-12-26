@@ -150,5 +150,13 @@
     "question": "Is it worth making this code faster or lighter on memory if the faster version is harder to read, and when should I measure first?",
     "terms": ["performance", "optimisation", "optimization", "slow code", "faster", "speed", "time complexity", "storage complexity", "memory use", "big O", "premature optimisation", "profiling", "benchmark", "measure", "hot path", "caching", "readability trade-off"],
     "applies_when": "Choosing between a simpler and a faster or more compact implementation, being asked to optimise code, or reviewing a change that trades readability for speed or lower memory use."
+  },
+  {
+    "id": "testing-01",
+    "category": "testing",
+    "path": "testing/principles.md",
+    "question": "Which tests should I write for a feature, and how do I tell a test worth keeping from one that only adds maintenance?",
+    "terms": ["tests", "test strategy", "what to test", "edge cases", "test coverage", "coverage target", "brittle tests", "flaky tests", "false alarms", "user flow", "end-to-end test", "implementation details", "test review", "regression test"],
+    "applies_when": "Deciding which tests to write for a new feature, reviewing a change for too many or too few tests, being asked to hit a coverage percentage, or finding that tests break whenever internal code is refactored."
   }
 ]
