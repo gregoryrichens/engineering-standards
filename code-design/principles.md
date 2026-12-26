@@ -12,21 +12,21 @@ Optimise for the context a reader needs to understand a change. People remain in
 
 Someone changing code can only judge whether the change is safe if they understand what it touches. If the implementation is padded, or its parts are spread across many places, they have to piece the picture together before they can start. A person pays for that in attention and is more likely to make a mistake. An agent pays by locating and loading the same related context again each time it needs it.
 
-So when you are choosing between two conventions, ask which one makes a change easier to understand for both kinds of reader. Familiarity and tidiness are not reasons in themselves.
+So when you are choosing between two conventions, pick the one that makes a change easier to understand for both kinds of reader, even if the other is more familiar or looks tidier.
 
-Google's review guidance calls code complex when it is hard to understand quickly or when changing it is likely to introduce errors, which is the same cost seen from the reviewer's side. John Ousterhout gives a way to apply it: ask who needs to know a given detail. In his text editor example, what a key press does is decided inside a text class, so whoever writes the user interface has to read that class to predict the result. If the interface author controls the range of text that is affected, that extra reading disappears. Applied to your own code, this means judging an abstraction by what its caller can safely decide without opening another file.
+John Ousterhout, in *A Philosophy of Software Design*, suggests asking who needs to know each detail. In his text editor example, a text class decides what a key press does, so whoever writes the user interface has to read that class to predict the result. When the interface author chooses which text is affected, they no longer need to read it. You can test your own abstractions the same way, by asking whether a caller can use them safely without opening another file.
 
 ### Scope and limits
 
-This principle helps you choose between conventions. It does not prescribe a layout, a size or a style. Bloat and scatter both cost the reader something, so fewer lines and fewer files are not goals in themselves. A short file that sends the reader to five others can be harder to follow than a longer one that holds everything.
+Having fewer lines or fewer files doesn't always help. A short file that sends the reader to five others can be harder to follow than a longer one that holds everything.
 
-The cost to agents is the owner's design judgement. The sources don't measure it, so don't quote a saving in tokens, time or money on the strength of this principle.
+The cost to agents is the owner's judgement and hasn't been measured, so don't use this principle to claim a saving in tokens, time or money.
 
 When a later principle covers a specific choice, such as entry points, file layout, naming or comments, follow that one. Use this principle for the cases the others don't reach.
 
 ### Illustration
 
-Editorial example. A feature's retry behaviour is set in four places: a constant in one file, an override in another, a decorator on the call and an environment variable. To change it, a person has to find all four, and an agent has to locate and load each of them every time it touches the feature. Gathering the decision into one place reduces both costs. That is one possible fix among several.
+Editorial example. A feature's retry behaviour is set in four places: a constant in one file, an override in another, a decorator on the call and an environment variable. To change it, a person has to find all four, and an agent has to locate and load each of them every time it touches the feature. Gathering the decision into one place reduces both costs.
 
 ### Basis
 
@@ -50,21 +50,17 @@ Moving the mechanics down does not need a new file. Putting them in a well-named
 
 Martin Fowler's catalogue shows that the same refactoring can run in either direction. Extract Function takes the details of printing an invoice and puts them in a named function. Inline Function does the reverse, removing a small function whose body only restates a comparison. So extract a domain step when its name lets the caller understand the workflow without opening it, and inline a function when all it does is send the reader somewhere else. In both cases, keep low-level mechanics out of the entry point.
 
-D. L. Parnas separates two things that are easy to confuse. A flowchart shows the order in which steps run, while a module boundary gives one module responsibility for a decision that may change. A step happening second is therefore not a reason for it to be a module. An orchestrator can read in domain order without a separate file for every verb.
+The steps an entry point lists don't each need their own module. D. L. Parnas points out that a flowchart shows the order in which steps run, while a module takes responsibility for a decision that may change. Create a module when there is such a decision to contain, for example how sign-up data is validated, so that changing it affects only that module.
 
 ### Scope and limits
 
-This applies to the places that sequence operations: main files, route handlers and orchestrators. It doesn't ask every function to read as a list of steps.
+This applies to code that coordinates other operations, so an ordinary function doesn't have to read as a list of steps.
 
-A function that only calls the next function under a new name adds a lookup and hides nothing, so don't add one. If one already exists, Inline Function removes it.
-
-The order in which steps run doesn't by itself justify a module for each step. A module is worth having when it owns a decision that could change and keeps it from spreading, and "it happens at this point in the sequence" is not such a decision.
-
-Each level that mechanics move down is one more hop on the path from entry point to execution, and the ceiling in [code-04](#code-04) still applies. Names should also disclose effects, as [code-05](#code-05) requires, so that the sequence tells the reader honestly what it does.
+Moving code down adds a hop between the entry point and the code that does the work, so keep the whole path within the limit in [code-04](#code-04). Give each function a name that shows its effects, as [code-05](#code-05) asks, because the reader is relying on those names instead of reading the code.
 
 ### Illustration
 
-Editorial example. A sign-up handler parses the request body with a regular expression and nested conditionals, loops over the fields, builds a record and sends a welcome message. Rewritten, it reads: read the sign-up request, create the account, send the welcome message. The parsing sits inside the function that reads the request, in the same file if it is short. If `create_account` did nothing except call `account_service.create_account`, it would add a name and hide nothing, so it should be removed or given real work. None of this needs one file per step.
+Editorial example. A sign-up handler parses the request body with a regular expression and nested conditionals, loops over the fields, builds a record and sends a welcome message. Rewritten, it reads: read the sign-up request, create the account, send the welcome message. The parsing sits inside the function that reads the request, in the same file if it is short. If `create_account` did nothing except call `account_service.create_account`, it would add a name and hide nothing, so it should be removed or given real work.
 
 ### Basis
 
@@ -84,23 +80,21 @@ Organise by feature or domain. Keep related helpers together and avoid one funct
 
 Every extra file that a reader has to find and open costs attention, and an agent also spends context and compute working out how the pieces relate. Keeping the pieces of a feature together makes it easier to see how far a change is likely to reach.
 
-John Ousterhout weighs the cost of learning several tightly coupled functions against the cost of reading one cohesive implementation. Splitting code only because it is long can increase the total complexity, so a split has to buy something more than shorter pieces.
+Splitting a file only because it is long can make the code harder to understand. John Ousterhout points out that when several functions depend closely on each other, a reader has to learn all of them anyway, so one cohesive implementation can be easier to follow than several separate pieces.
 
-D. L. Parnas supplies a test for what "together" should mean. In his keyword index program, several stages depend on how a line of text is stored, so a change to the storage format forces a change in every stage of the first design. When one module owns the line representation and offers operations on lines, the other modules keep working after the change. The test for locality is therefore which readers or components must learn about a fact when it changes. Putting files in one folder is not enough if each of them separately builds in the same decision.
+Keeping files in the same folder isn't enough if each one has the same decision written into it. D. L. Parnas shows this with a program that builds a keyword index. In his first design, several stages depend on how a line of text is stored, so changing the storage means changing all of them. When one module handles the storage and the others ask it for the lines they need, the others keep working. When you decide where code belongs, ask what else would have to change if a decision changed, and keep that decision in one place.
 
-The same test explains why sharing across domains is a reason to extract. If several domains rely on one decision, giving it one owner stops each domain from building it in again. Keeping everything local does not mean refusing to share.
+This is also why code that several domains depend on should be extracted. If each domain has its own copy of a decision, they all have to change together.
 
 The owner applies the same idea to this repository's documentation. The explanation of a source sits next to the decision it informs. A longer discussion goes into that domain's `references` folder only when the extra detail would bury the rule, and the conclusion stays with the principle.
 
 ### Scope and limits
 
-The 150–200 line range is the owner's approximate prompt to look at a responsibility. It is not a measurement of a file, and reaching it never forces a split. A cohesive responsibility of 170 lines can stay whole. The range applies to code and sets no length for documents.
+Treat 150–200 lines as a prompt to check whether a responsibility should be split, because the number is approximate. If 170 lines do one job that makes sense as a whole, leave them together. The range applies to code and sets no length for documents.
 
-Genuine sharing across domains can justify extracting sooner than the range would. Here, sharing means that several domains depend on the same behaviour or decision, so that a change to it has to reach all of them. Code that merely looks alike has not been shown to be shared.
+Extract sooner when several domains depend on the same behaviour and a change to it has to reach all of them. Code that only looks similar can stay where it is.
 
-The range is separate from the three-hop ceiling in [code-04](#code-04). The range prompts the question of whether to extract a file, while the ceiling limits how far a reader travels to trace an operation. Extracting a file adds a place to look, so check the path as well.
-
-Putting one function in each file is the opposite failure. If pieces are split apart because each is small, and a reader then has to read them together, the split increases the cost this principle exists to reduce.
+Each extracted file is another place the reader has to open, so check that the path still fits the limit in [code-04](#code-04).
 
 ### Illustration
 
@@ -122,25 +116,21 @@ Cap abstraction depth at three hops from entry point to execution. A reader shou
 
 ### Reasoning
 
-Each hop is another place the reader has to open and keep in mind before they reach the code that does the work. A layer that only passes a call along costs a hop and hides nothing. An abstraction is worth its hop when it hides real complexity and the path stays easy to follow.
+A reader tracing an operation has to open each layer and remember it before they reach the code that does the work. If a layer only passes the call along, they have spent that effort and learned nothing. A layer is worth adding when it takes care of something complicated that the caller no longer has to think about.
 
-Two ideas that both get called "depth" are easy to mix up here. John Ousterhout's module depth is how much work is hidden behind an interface. The owner's ceiling is how far a reader has to travel to trace an operation. A single operation can hide a great deal of mechanics and still be one hop from its caller, and a chain of forwarding layers can be long and hide nothing.
-
-Ousterhout prefers depth to brevity when splitting a module would leave pieces that can't be understood separately. That doesn't conflict with the owner's ceiling. Put the complexity inside deep operations, and don't stack extra layers in front of them.
+Limiting hops doesn't mean keeping each module small. John Ousterhout warns against splitting code into pieces that can't be understood separately, even if the pieces are shorter. A module can do a great deal of work and still be one hop from its caller, so put the complexity inside it instead of adding layers in front of it.
 
 ### Scope and limits
 
-The number three is the owner's, and no outside authority is claimed for it. The sources neither support nor dispute it. The owner states it as a ceiling, not as a preference.
+The limit of three is the owner's own and doesn't come from published research.
 
-The ceiling measures the trace from entry point to execution. It doesn't measure how well a module hides its decisions, and a short path can still leak a representation to every caller, so review information hiding separately.
+It is undecided whether the entry point counts as the first hop, or how to count several wrappers in one file. If a path is close to the limit, remove a layer instead of arguing about the count.
 
-The owner's wording is "files or wrapper layers". It is undecided whether the entry point counts as the first hop, and how to count several wrappers in one file. So if a path is at or near the limit, remove a layer instead of arguing about how to count.
-
-The 150–200 line prompt in [code-03](#code-03) is a separate decision. It concerns when to look at a responsibility for extraction, while this ceiling concerns the length of a trace.
+A short path can still cause problems if callers depend on how a module stores its data, so check for that separately when you review a module.
 
 ### Illustration
 
-Editorial example. A request handler calls `OrderController.create`, which calls `OrderService.create`, which calls `OrderManager.create`, which calls `OrderRepository.create`, where the row is finally written. Three of the four layers pass the call along unchanged. Removing two of them leaves a trace of two files, and the reader loses nothing they needed. A payments module that handles request signing, retries and provider error handling is different. It can be one hop from the handler, and it is both deep and easy to trace, which is the pattern the owner's rule protects.
+Editorial example. A request handler calls `OrderController.create`, which calls `OrderService.create`, which calls `OrderManager.create`, which calls `OrderRepository.create`, where the row is finally written. Three of the four layers pass the call along unchanged. Removing two of them leaves a trace of two files, and the reader loses nothing they needed. A payments module that handles request signing, retries and provider errors is worth its hop, because the handler can call it directly and never needs to know how any of that works.
 
 ### Basis
 
@@ -148,7 +138,7 @@ Editorial example. A request handler calls `OrderController.create`, which calls
 
 **Source.** [Ousterhout, 2nd ed., §9.8, p. 76](https://web.stanford.edu/~ouster/cgi-bin/aposd2ndEdExtract.pdf#page=14) prefers depth to brevity when a split would leave pieces that can't be understood separately.
 
-**Editorial inference.** Separating the work hidden behind an interface from the distance a reader travels, and treating the two meanings of depth as compatible, is this repository's interpretation. So are the point that a short path can still leak a representation and the advice about paths near the limit.
+**Editorial inference.** Ousterhout's idea of depth is about how much work a module hides, and the owner's limit is about how far a reader has to travel. Treating the two as compatible is this repository's interpretation, and so is the advice about paths near the limit and about callers that depend on stored data.
 
 ## code-05
 
@@ -160,15 +150,13 @@ Choose names that communicate the result and any state change or external I/O. A
 
 A caller decides whether to invoke an operation by reading its name. If the name doesn't show that the operation changes state or reaches outside the program, the caller has to open the implementation to find out what calling it does. That is the extra lookup [code-01](#code-01) aims to remove.
 
-Naming always involves a trade-off. Google's review guidance balances a name that fully describes what an item does against the cost of reading a long name. The owner settles part of that trade-off. Reaching outside the program and changing state both affect whether a caller should invoke the operation, so a name must disclose them even when that makes it longer.
+Longer names take longer to read, so Google's review guidance balances describing an item fully against keeping its name readable. The owner decides one part of that balance. Always show state changes and external access, even when the name gets longer, because they affect whether the caller should use the operation at all.
 
 ### Scope and limits
 
-The result, any state change and any external I/O must always appear in the name. Beyond those, a name doesn't have to narrate every step, and the balance in the Google guidance still applies, so a name shouldn't grow longer than a caller needs to decide whether to call it.
+Leave other details out of the name unless the caller needs them to decide whether to call the operation.
 
-This principle sets no naming convention, such as verb prefixes or capitalisation, and doesn't govern what a function should do. It governs what its name tells the caller.
-
-If an obligation that follows the call can't be expressed in the name, first try types and structure. If a caller obligation is still essential and can't be inferred, [code-07](#code-07) decides whether a comment is justified.
+Sometimes the caller has to do something after the call, such as release a resource. If the name can't show that, try to express it through types or structure first. [code-07](#code-07) explains when a comment is justified.
 
 ### Illustration
 
@@ -190,17 +178,15 @@ Pass dependencies, configuration and state explicitly through typed arguments. A
 
 ### Reasoning
 
-The owner wants dependencies to be visible at the place where a reader traces an operation. A typed argument shows what the operation needs and lets the caller supply it deliberately. Hidden state works the other way. To understand the operation, the reader has to find where the state is initialised and in what order things run, which may be in files far from the code they are reading. That is the cost [code-01](#code-01) describes, and it falls on agents and people alike.
+When an operation takes what it needs as typed arguments, a reader can see what it depends on, and the caller chooses what to supply. When it reads hidden state instead, the reader has to find where that state is set up and in what order things run, often in files far from the code they are reading. That costs people and agents the extra searching that [code-01](#code-01) describes.
 
 Dynamic mechanisms make tracing harder in a similar way. If an operation is reached through a lookup that only resolves at run time, neither a person following the code nor a tool searching it statically can see where the flow goes.
 
 ### Scope and limits
 
-No outside source supports this principle. It rests on the owner's position and the reasoning above, which is this repository's own.
+Plain function arguments are enough, so you don't need a special framework to follow this.
 
-The position covers an operation's dependencies, configuration and state. It names no framework or technique, and plain arguments satisfy it.
-
-Where a case is unclear, ask the question behind the owner's aim: can a reader see, at the point where they trace the operation, what it depends on, without having to find initialisation elsewhere?
+When a case is unclear, ask whether someone reading the operation can see what it depends on without searching for where it is set up.
 
 ### Illustration
 
@@ -210,7 +196,7 @@ Editorial example. A function `calculate_total(order)` reads the tax rate from a
 
 **Owner.** The position, including the wording "typed arguments" and the three things to avoid.
 
-**Source.** None. No outside passage supports this principle.
+**Source.** None.
 
 **Editorial inference.** The reasoning about visibility, hidden initialisation and static tracing, and the question for unclear cases, are this repository's interpretation.
 
@@ -222,21 +208,17 @@ Set an exceptionally high bar for comments. First examine the architecture, file
 
 ### Reasoning
 
-A comment is more text that every reader has to take in. A comment that narrates what the code does spends the reader's context and tells them nothing new. A comment that explains difficult code also treats the symptom and leaves the cause. So the owner's order is to ask first whether a better structure, file organisation or name would remove the difficulty, and to keep a comment only for what is left.
+Everyone who opens the code has to read its comments. A comment that repeats what the code does takes their attention without telling them anything. A comment that explains confusing code leaves the code confusing, so first try to remove the difficulty with a better structure, file layout or name, and write a comment only for what is left.
 
-Google's review guidance points the same way with a gentler test. It encourages simplifying code before commenting and reserves comments mainly for information the code can't express, while allowing explanations of difficult algorithms or regular expressions. It also separates documentation of an interface from commentary on the implementation. The owner applies a stricter test: difficulty is a reason to try a better name or structure first, and a comment stays only if it communicates something essential.
+Google's review guidance also encourages simplifying code before commenting on it, but it accepts comments that explain difficult algorithms or regular expressions. The owner is stricter, so difficulty alone isn't enough to justify a comment.
 
-John Ousterhout is more favourable to comments on interfaces. He argues that a good interface comment can save a caller from reading a method's body, and that putting a whole contract into a name can make the code harder to read. The owner's policy is stricter than his.
-
-The two fit together like this. Improve names, types and boundaries first. If a caller still has an essential obligation that nobody could infer from them, a precise comment at the boundary can cost less context than making every reader open the implementation. Such a comment meets the owner's test, because it conveys something essential that the other choices can't, and it keeps the comment policy consistent with [code-01](#code-01).
+John Ousterhout is more favourable to comments on interfaces. He argues that a good one can save the caller from reading a method's body, and that putting everything into the name can make code harder to read. The owner's test leaves room for this when a caller must do something that names and types can't show. A precise comment on the function then costs less than making every caller read the implementation.
 
 ### Scope and limits
 
-The owner's wording is a high bar and not a ban, so a comment can stay if it passes the test.
+This is a high bar and not a ban. Once you have tried names and types, keep a comment that tells callers about an obligation they couldn't otherwise discover. Remove one that repeats what the code or its names already say.
 
-Commentary on the implementation that repeats what the code or its names already say fails the test. A comment about the contract at a boundary can pass it, but only after types and names have been tried and can't carry the obligation.
-
-The policy is the owner's and is stricter than the general guidance in the sources. Don't cite Google's or Ousterhout's more permissive positions as if they were the owner's.
+Don't cite Google or Ousterhout as the source of this rule, because both allow more comments than the owner does.
 
 ### Illustration
 
