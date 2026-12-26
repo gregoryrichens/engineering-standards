@@ -9,6 +9,7 @@ Each standard is a decision the owner has made about how to build software. It c
 - [product-development](product-development/principles.md): `product-01` to `product-03`. The first integration, early use by real users and planning what follows the first release.
 - [architecture](architecture/principles.md): `architecture-01`. Which module boundaries to set at the start and which to leave until the code shows a need.
 - [distributed-systems](distributed-systems/principles.md): `distribution-01`. Payments whose outcome is unknown, retries and duplicate charges.
+- [security](security/principles.md): `security-01` to `security-02`. Limiting what access grants allow and how long they last, keeping credentials away from agents and granting preapproved low-risk access automatically.
 
 ## Finding a decision
 

@@ -118,5 +118,21 @@
     "question": "A payment request timed out or I never got a response. Should I retry it, and what should I tell the user?",
     "terms": ["payment timeout", "retry payment", "double charge", "duplicate charge", "charged twice", "idempotency key", "idempotent request", "unknown outcome", "lost response", "network timeout", "payment provider", "payment gateway", "automatic retries", "SDK retries", "pending payment", "payment status", "reconciliation", "transaction rollback", "serialization failure", "remote side effect"],
     "applies_when": "Handling a payment, or another call to an outside service, that timed out, lost its connection or crashed before reporting a result, deciding whether to send it again, choosing what the user sees in the meantime, or relying on idempotency keys or a client library's automatic retries to prevent a duplicate."
+  },
+  {
+    "id": "security-01",
+    "category": "security",
+    "path": "security/principles.md",
+    "question": "How much access should an agent or service get, for how long, and how do I keep passwords, API keys and tokens away from an agent?",
+    "terms": ["least privilege", "just-in-time access", "zero standing privileges", "permissions", "access control", "admin access", "service account", "credentials", "secrets", "API key", "token", "password", "short-lived credentials", "credential expiry", "secrets in logs", "agent context", "secrets management"],
+    "applies_when": "Giving an agent or service access to infrastructure, choosing how broad a permission is or how long it lasts, deciding where a credential is stored or who can read it, or reviewing a setup where an agent can read a key, token or password."
+  },
+  {
+    "id": "security-02",
+    "category": "security",
+    "path": "security/principles.md",
+    "question": "Does every access request from an agent need a person to approve it, or can some be granted automatically?",
+    "terms": ["automatic approval", "auto-approve", "approval prompts", "permission prompts", "human approval", "interruptions", "preapproved actions", "low-risk actions", "access policy", "authorisation", "deny by default", "revocation", "cached permissions", "standing access", "admin access"],
+    "applies_when": "Deciding which agent requests can be granted without asking a person, designing or reviewing an access policy or approval flow for agents, or checking that automatic grants stay within policy and stop when access is revoked."
   }
 ]
