@@ -134,5 +134,13 @@
     "question": "Does every access request from an agent need a person to approve it, or can some be granted automatically?",
     "terms": ["automatic approval", "auto-approve", "approval prompts", "permission prompts", "human approval", "interruptions", "preapproved actions", "low-risk actions", "access policy", "authorisation", "deny by default", "revocation", "cached permissions", "standing access", "admin access"],
     "applies_when": "Deciding which agent requests can be granted without asking a person, designing or reviewing an access policy or approval flow for agents, or checking that automatic grants stay within policy and stop when access is revoked."
+  },
+  {
+    "id": "dependencies-01",
+    "category": "dependencies",
+    "path": "dependencies/principles.md",
+    "question": "Should I use a library for this or write it myself, and how do I judge whether a library is safe to depend on?",
+    "terms": ["library", "package", "third-party code", "dependency", "npm", "PyPI", "build or buy", "reinvent the wheel", "popular package", "stars", "downloads", "abandoned", "unmaintained", "vulnerability", "security advisory", "CVE", "transitive dependency", "Scorecard"],
+    "applies_when": "Choosing between an existing library and writing the code yourself, comparing candidate packages, judging whether a popular or rarely updated package is safe to adopt, or checking a package and the packages it depends on for known vulnerabilities."
   }
 ]
