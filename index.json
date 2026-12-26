@@ -78,5 +78,21 @@
     "question": "Should I delete the old implementation once the new one works, or keep it?",
     "terms": ["dead code", "old implementation", "legacy code", "superseded code", "deprecated", "delete", "remove old code", "migration", "keep as fallback", "commented-out code", "public method", "backwards compatibility", "breaking change", "external consumers"],
     "applies_when": "Replacing an implementation and deciding whether to remove the old one, reviewing leftover or unused code after a migration, or judging whether anyone outside the codebase might still call code that is declared public."
+  },
+  {
+    "id": "security-01",
+    "category": "security",
+    "path": "security/principles.md",
+    "question": "How much access should an agent or service get, for how long, and how do I keep passwords, API keys and tokens away from an agent?",
+    "terms": ["least privilege", "just-in-time access", "zero standing privileges", "permissions", "access control", "admin access", "service account", "credentials", "secrets", "API key", "token", "password", "short-lived credentials", "credential expiry", "secrets in logs", "agent context", "secrets management"],
+    "applies_when": "Giving an agent or service access to infrastructure, choosing how broad a permission is or how long it lasts, deciding where a credential is stored or who can read it, or reviewing a setup where an agent can read a key, token or password."
+  },
+  {
+    "id": "security-02",
+    "category": "security",
+    "path": "security/principles.md",
+    "question": "Does every access request from an agent need a person to approve it, or can some be granted automatically?",
+    "terms": ["automatic approval", "auto-approve", "approval prompts", "permission prompts", "human approval", "interruptions", "preapproved actions", "low-risk actions", "access policy", "authorisation", "deny by default", "revocation", "cached permissions", "standing access", "admin access"],
+    "applies_when": "Deciding which agent requests can be granted without asking a person, designing or reviewing an access policy or approval flow for agents, or checking that automatic grants stay within policy and stop when access is revoked."
   }
 ]
