@@ -78,5 +78,13 @@
     "question": "Should I delete the old implementation once the new one works, or keep it?",
     "terms": ["dead code", "old implementation", "legacy code", "superseded code", "deprecated", "delete", "remove old code", "migration", "keep as fallback", "commented-out code", "public method", "backwards compatibility", "breaking change", "external consumers"],
     "applies_when": "Replacing an implementation and deciding whether to remove the old one, reviewing leftover or unused code after a migration, or judging whether anyone outside the codebase might still call code that is declared public."
+  },
+  {
+    "id": "performance-01",
+    "category": "performance",
+    "path": "performance/principles.md",
+    "question": "Is it worth making this code faster or lighter on memory if the faster version is harder to read, and when should I measure first?",
+    "terms": ["performance", "optimisation", "optimization", "slow code", "faster", "speed", "time complexity", "storage complexity", "memory use", "big O", "premature optimisation", "profiling", "benchmark", "measure", "hot path", "caching", "readability trade-off"],
+    "applies_when": "Choosing between a simpler and a faster or more compact implementation, being asked to optimise code, or reviewing a change that trades readability for speed or lower memory use."
   }
 ]
