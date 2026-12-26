@@ -17,10 +17,10 @@ The owner separates choosing the features from deciding how to build them. The f
 A milestone can serve three different purposes, and it helps to know which one is meant:
 
 - **Integration.** The real components are connected and a path through them works. Cockburn's skeleton is this.
-- **Experiment.** Someone outside the team uses it so that the team can learn something. Henrik Kniberg's *Making sense of MVP* separates a release that lets the team learn from a release that early adopters will willingly use, and allows for experiments even smaller than the skateboard, which is the smallest vehicle in his transport illustration of building up to a car.
+- **Experiment.** Someone outside the team uses it so that the team can learn something. Henrik Kniberg's *Making sense of MVP* illustrates this with a customer who wants a car and is first given a skateboard. The skateboard isn't what they asked for, but trying it tells the team what the customer needs. He distinguishes that kind of release from one that early adopters would willingly use.
 - **Agreed release.** The first version that delivers what the owner promised.
 
-An experiment can test an assumption early, but it cannot meet a release commitment when that commitment needs more outcomes working together than the experiment has. One increment can serve all three purposes at once. Even so, components that are connected and passing messages do not show that the outcomes promised to users work, so check those outcomes separately.
+An experiment can test an assumption early, but it cannot meet a release commitment when that commitment needs more outcomes working together than the experiment has. One increment can serve all three purposes at once. Even so, a system whose parts are connected can still fail to deliver what users were promised, so check those outcomes separately.
 
 ### Scope and limits
 
@@ -48,19 +48,19 @@ Bias product development towards action. The team first establishes the objectiv
 
 ### Reasoning
 
-Whether a product works is learned from people using it. Planning can only reveal the mistakes that the planners already know how to look for, and an assumption that is wrong tends to stay hidden until someone tries to use the software. Exhaustive preparation therefore uses up the time in which real use would have taught the team whether the product works at all.
+A wrong assumption about what users need often stays hidden until someone tries to use the software. If the team spends months preparing before anyone uses it, those months pass without the team learning whether the product works.
 
 The US Digital Services Playbook, play 4, ties early delivery to feedback gathered while there is still time to change the service. The owner wants the same loop: release something real, watch what happens, and change course while changing is still cheap.
 
-Starting early is not the same as starting carelessly. The objectives say what the product is for, and the standards say what quality the work must meet. Without them the team cannot tell whether early software is a good first step or a mistake, so they are set before the work begins. They are only the set needed to begin. Use shows what was missing, and the team adds to the standards as real limitations show up, instead of trying to predict them all in advance.
+The team still agrees what the product is for and what quality the work must meet before it starts, because without that it can't tell whether an early version is good enough to put in front of people. It only needs enough of this to begin. Use then shows what was missing, and the team adds to the standards as it finds real limitations.
 
 ### Scope and limits
 
-"Responsibly" sets the minimum before starting. What it takes depends on the product, and this principle does not list it. A product that handles people's money needs more settled before its first users than a prototype of an internal report does.
+How much you need to settle before starting depends on what could go wrong. A product that handles people's money needs more in place before its first users than a prototype of an internal report does.
 
-This sets no deadline for the first release. A fixed number of weeks or months is not part of the decision, because the aim is to learn from use as soon as the objectives and standards allow.
+There is no fixed deadline for the first release. Put the software into use as soon as the objectives and standards allow.
 
-The practical test is whether a user can complete the intended task with the software and whether their use can show the team that an assumption was wrong. Software that does not allow that has not yet been put into use in the sense that matters here.
+To check whether software is really in use, ask whether a user can complete the intended task with it, and whether watching them could show the team that an assumption was wrong.
 
 ### Illustration
 
@@ -82,17 +82,15 @@ Plan beyond the walking skeleton from the start of the product. The roadmap shou
 
 ### Reasoning
 
-The first release tests the plan and does not end it. A roadmap that stops at the first release leaves the team with nothing to work from at the moment it has learned the most, so the sequence of later work is planned from the beginning and then adjusted as the team learns.
+If the roadmap stops at the first release, the team has no plan for what to do next at the moment it has learned the most from users. So plan the later work from the beginning, and adjust it as you learn.
 
 The owner asks the roadmap to separate two kinds of work: improving features the product already has, and introducing new ones. They are different commitments. An improvement changes something that users already rely on, while a new feature adds something they have not had before. For each later milestone, the roadmap says how existing features improve, which new capabilities arrive and which journeys that already worked must still work. A journey here means a task a user carries out from start to finish, such as finding an item and paying for it. Naming the journeys to protect means the team knows what a regression test must keep checking when the system changes.
 
 Cockburn's account of a client-server system shows extending and strengthening going on together. The team added functionality while strengthening the connected system underneath it, and it reworked the architecture in steps as it learned. The US Digital Services Playbook, play 4, supports the same habit by calling for frequent improvements and a prioritised backlog of work.
 
-The roadmap is a plan for the intended order of work, and experience changes it. What users do with the first release shows which improvements matter most and whether a planned feature is still wanted, and the roadmap is revised to match.
-
 ### Scope and limits
 
-This applies once the first features have been agreed under [product-01](#product-01), and it covers the work that follows. It does not choose priorities, which come from the product priorities.
+This applies once the first features have been agreed under [product-01](#product-01), and it covers the work that follows.
 
 A single milestone can contain both improvements and new features. What matters is that the roadmap says which is which.
 
