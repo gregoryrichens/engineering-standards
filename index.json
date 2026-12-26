@@ -78,5 +78,29 @@
     "question": "Should I delete the old implementation once the new one works, or keep it?",
     "terms": ["dead code", "old implementation", "legacy code", "superseded code", "deprecated", "delete", "remove old code", "migration", "keep as fallback", "commented-out code", "public method", "backwards compatibility", "breaking change", "external consumers"],
     "applies_when": "Replacing an implementation and deciding whether to remove the old one, reviewing leftover or unused code after a migration, or judging whether anyone outside the codebase might still call code that is declared public."
+  },
+  {
+    "id": "product-01",
+    "category": "product-development",
+    "path": "product-development/principles.md",
+    "question": "What should the first working version of a product include, and how do I tell a first integration, an experiment and a release we have promised apart?",
+    "terms": ["walking skeleton", "first release", "MVP", "minimum viable product", "skateboard", "spike", "prototype", "proof of concept", "first integration", "end-to-end", "thin slice", "agreed scope", "cutting scope", "early adopters"],
+    "applies_when": "Planning or reviewing the first version of a product, deciding whether a thin demo, prototype or spike counts as the first release, or responding to a proposal to drop an agreed feature to ship sooner."
+  },
+  {
+    "id": "product-02",
+    "category": "product-development",
+    "path": "product-development/principles.md",
+    "question": "How much should we plan before building, and when should we put the product in front of real users?",
+    "terms": ["bias to action", "analysis paralysis", "upfront planning", "big design up front", "early release", "beta", "user feedback", "feedback loop", "iterate", "MVP", "objectives", "standards", "time to market"],
+    "applies_when": "Deciding how much specification, design or standard-setting to finish before building, whether a product is ready for its first users, or whether preparation is delaying what the team could learn from use."
+  },
+  {
+    "id": "product-03",
+    "category": "product-development",
+    "path": "product-development/principles.md",
+    "question": "What should we plan for after the first release, and how do we keep the plan useful as we learn?",
+    "terms": ["roadmap", "product roadmap", "backlog", "next milestone", "improvements", "new features", "existing features", "regression", "existing user journeys", "incremental delivery", "release plan", "re-planning"],
+    "applies_when": "Planning the work that follows a first release, deciding whether a milestone improves existing features or adds new ones, protecting journeys users already rely on, or revising a roadmap after early feedback."
   }
 ]

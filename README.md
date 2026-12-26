@@ -6,6 +6,7 @@ Each standard is a decision the owner has made about how to build software. It c
 
 - [code-design](code-design/principles.md): `code-01` to `code-07`. Reader context, entry points, locality, abstraction depth, naming, explicit data flow and comments.
 - [refactoring](refactoring/principles.md): `refactor-01` to `refactor-03`. Sharing repeated code, repeated special cases and deleting superseded code.
+- [product-development](product-development/principles.md): `product-01` to `product-03`. The first integration, early use by real users and planning what follows the first release.
 
 ## Finding a decision
 
