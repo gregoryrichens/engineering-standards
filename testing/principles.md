@@ -22,9 +22,8 @@ A test that fails for a real defect and stays quiet through harmless changes add
 
 Rare failures with serious consequences can still deserve their own test. If an unusual case would lose a user's money or data, the confidence that a test for it adds is worth its cost even though few users will ever reach it. The decision is about how much confidence a test adds, not about how common the case is.
 
-There is no coverage target. A percentage of lines or branches executed says what the tests ran, and not whether they would catch a defect, so don't set one as a goal or use it to decide whether to add a test.
+This principle sets no coverage target. A coverage percentage shows which lines the tests ran, but not whether the tests would catch a defect in them, so a high number doesn't show that a feature is well tested.
 
-The position is about which tests to write for a feature. It doesn't say how to structure test code or which tools to use.
 
 ### Illustration
 
