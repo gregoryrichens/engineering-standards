@@ -110,5 +110,13 @@
     "question": "Which module or domain boundaries should I draw before I start building, and which should I leave until the code shows I need them?",
     "terms": ["module boundaries", "domain boundaries", "bounded context", "decomposition", "modularisation", "information hiding", "hidden decision", "premature abstraction", "speculative module", "interface promise", "leaky abstraction", "anticorruption layer", "upstream and downstream", "ports and adapters", "adapter", "deployment topology"],
     "applies_when": "Dividing a new system or feature into parts, deciding whether to create or split a module, reviewing an interface for promises its callers don't need, or deciding whether to translate between two areas or put an adapter around a technology."
+  },
+  {
+    "id": "distribution-01",
+    "category": "distributed-systems",
+    "path": "distributed-systems/principles.md",
+    "question": "A payment request timed out or I never got a response. Should I retry it, and what should I tell the user?",
+    "terms": ["payment timeout", "retry payment", "double charge", "duplicate charge", "charged twice", "idempotency key", "idempotent request", "unknown outcome", "lost response", "network timeout", "payment provider", "payment gateway", "automatic retries", "SDK retries", "pending payment", "payment status", "reconciliation", "transaction rollback", "serialization failure", "remote side effect"],
+    "applies_when": "Handling a payment, or another call to an outside service, that timed out, lost its connection or crashed before reporting a result, deciding whether to send it again, choosing what the user sees in the meantime, or relying on idempotency keys or a client library's automatic retries to prevent a duplicate."
   }
 ]

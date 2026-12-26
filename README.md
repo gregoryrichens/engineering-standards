@@ -8,6 +8,7 @@ Each standard is a decision the owner has made about how to build software. It c
 - [refactoring](refactoring/principles.md): `refactor-01` to `refactor-03`. Sharing repeated code, repeated special cases and deleting superseded code.
 - [product-development](product-development/principles.md): `product-01` to `product-03`. The first integration, early use by real users and planning what follows the first release.
 - [architecture](architecture/principles.md): `architecture-01`. Which module boundaries to set at the start and which to leave until the code shows a need.
+- [distributed-systems](distributed-systems/principles.md): `distribution-01`. Payments whose outcome is unknown, retries and duplicate charges.
 
 ## Finding a decision
 
