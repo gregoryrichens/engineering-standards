@@ -26,7 +26,7 @@ The system that grants the authority should also enforce its limits. If the only
 
 Some tools only work if the credential is present where the agent runs, so keeping it out of the agent's context is not always possible. When a tool needs the credential, give the agent the narrowest and shortest-lived credential that will do the job, and keep it out of logs and output.
 
-Choose the product, the credential lifetime and the way credentials are issued to suit the system. The fifteen minutes in the illustration is an example, not a limit.
+There is no fixed credential lifetime. Choose one that lasts as long as the task needs and no longer.
 
 Automatic grants are covered by [security-02](#security-02). They are still subject to this principle, so each one is as narrow and as short-lived as the task allows.
 
