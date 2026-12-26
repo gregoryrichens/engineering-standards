@@ -11,6 +11,7 @@ Each standard is a decision the owner has made about how to build software. It c
 - [distributed-systems](distributed-systems/principles.md): `distribution-01`. Payments whose outcome is unknown, retries and duplicate charges.
 - [security](security/principles.md): `security-01` to `security-02`. Limiting what access grants allow and how long they last, keeping credentials away from agents and granting preapproved low-risk access automatically.
 - [dependencies](dependencies/principles.md): `dependencies-01`. Choosing a library over hand-built code and checking that it is safe to trust.
+- [performance](performance/principles.md): `performance-01`. When a faster or lighter implementation is worth a loss in readability, and measuring first.
 
 ## Finding a decision
 
