@@ -1,6 +1,6 @@
 # Distributed systems
 
-This covers operations that cross a network to another system, where a failure can leave you unsure whether the operation took effect.
+This covers what to do when a payment request fails without telling you whether the customer was charged.
 
 ## distribution-01
 

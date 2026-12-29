@@ -1,6 +1,6 @@
 # Product development
 
-This covers how to tell a first integration, an experiment and an agreed release apart, how early to put working software in front of users, and how to plan what comes after the first release.
+This covers what to build first, how early to put it in front of users and how to plan what comes next.
 
 ## product-01
 

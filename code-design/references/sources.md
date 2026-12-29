@@ -38,7 +38,7 @@ This is the owner's own decision and cites no outside source.
 
 ## code-07
 
-The owner is stricter about comments than Google and Ousterhout, so neither source supports the rule itself.
+The owner is stricter about comments than Google and Ousterhout.
 
-- [Google, What to look for in a code review, Comments](https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/reviewer/looking-for.md#L88-L105): it encourages simplifying code before commenting on it, and keeps comments mainly for information that code can't express. It also allows comments that explain difficult algorithms or regular expressions, which the owner doesn't.
+- [Google, What to look for in a code review, Comments](https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/reviewer/looking-for.md#L88-L105): it encourages simplifying code before commenting on it, and keeps comments mainly for information that code can't express. It accepts comments that explain difficult algorithms or regular expressions, whereas the owner wants a clearer structure or name tried first.
 - [Ousterhout, 2nd ed., §12.6, p. 100](https://web.stanford.edu/~ouster/cgi-bin/aposd2ndEdExtract.pdf#page=16): a good interface comment can save a caller from reading a method's body, and putting a whole contract into a name can make code harder to read. He is more favourable to interface comments than the owner is.

@@ -1,12 +1,12 @@
 A cookbook of engineering standards to be referenced by humans and agents.
 
-Each standard is a decision the owner has made about how to build software. It is written as one or two sentences that can be used on their own, sometimes with a short example. The sources it rests on are on a page in the same folder.
+Each standard is a decision the owner has made about how to build software. Each one is written so that you can use it on its own.
 
 ## Domains
 
 - [code-design](code-design/principles.md): `code-01` to `code-07`. Reader context, entry points, locality, abstraction depth, naming, explicit data flow and comments.
 - [refactoring](refactoring/principles.md): `refactor-01` to `refactor-03`. Sharing repeated code, repeated special cases and deleting superseded code.
-- [product-development](product-development/principles.md): `product-01` to `product-03`. The first integration, early use by real users and planning what follows the first release.
+- [product-development](product-development/principles.md): `product-01` to `product-03`. What to build first, putting it into use early and planning what comes next.
 - [architecture](architecture/principles.md): `architecture-01`. Which module boundaries to set at the start and which to leave until the code shows a need.
 - [distributed-systems](distributed-systems/principles.md): `distribution-01`. Payments whose outcome is unknown, retries and duplicate charges.
 - [security](security/principles.md): `security-01` to `security-02`. Limiting what access grants allow and how long they last, keeping credentials away from agents and granting preapproved low-risk access automatically.
