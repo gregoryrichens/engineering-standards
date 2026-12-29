@@ -40,8 +40,6 @@ Name a function so that callers can tell what it produces, what state it changes
 
 Pass a function's dependencies, configuration and state to it as typed arguments. Avoid global singletons, implicit context and dynamic mechanisms that make it hard to follow the program by reading the code.
 
-[Sources](references/sources.md#code-06)
-
 ## code-07
 
 Before writing a comment, try to make the code clear through its architecture, file organisation, names and implementation. Keep a comment only when it tells the reader something essential that the code can't express well enough.

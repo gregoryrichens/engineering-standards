@@ -20,7 +20,7 @@ Each standard is a decision the owner has made about how to build software. Each
 2. Compare your situation with `question` and `applies_when`. A matching term is a candidate and does not prove the decision applies. Take every record that could apply, since one situation can touch more than one decision.
 3. Open the `path` and find the line that contains exactly `## <id>`. Read to the next level-two heading, or to the end of the file. The index and that one section are enough for the normal decision.
 
-Each principle is one or two sentences that can be used on their own, sometimes followed by a short example. An example shows one case and isn't an extra rule. Under each principle is a `Sources` link to its section in `references/sources.md`, in the same folder. That page says what the owner decided, what each source says and where a source supports only part of the principle. You don't need it to apply the principle.
+Each principle is one or two sentences that can be used on their own, sometimes followed by a short example. An example shows one case and isn't an extra rule. Most principles have a `Sources` link to further reading, which you don't need in order to apply the principle.
 
 ## No matching position
 
@@ -35,9 +35,9 @@ Cite the repository revision, the path and the ID. For example: `engineering-sta
 - Keep the ID. Do not reuse an ID that has been retired.
 - A change to the principle itself needs the owner's decision. A change to an example or to the sources page doesn't alter the principle, but it needs review for accuracy.
 - Lead with the principle. Write it so that it works without the example or the sources. Add an example only when it helps someone decide.
-- Put the evidence under the same ID in `references/sources.md`. Don't copy it into other sections or build a separate bibliography.
+- List any sources under the same ID in `references/sources.md`, with a sentence saying what each one is useful for.
 - If the question, search terms or situation change, update the matching record in `index.json`. Keep policy out of the index. It routes a reader to a section and does not restate it.
-- Check that every ID in `index.json` matches exactly one `## <id>` heading, that the same ID has a section in its domain's `references/sources.md` and that every link resolves.
+- Check that every ID in `index.json` matches exactly one `## <id>` heading and that every link resolves.
 
 ## What this repository does not cover
 
