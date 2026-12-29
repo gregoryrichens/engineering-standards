@@ -1,11 +1,18 @@
 A cookbook of engineering standards to be referenced by humans and agents.
 
-Each standard is a decision the owner has made about how to build software. It comes with the reasoning behind it, the limits of where it applies and the basis it rests on, so that a reader can apply it without having heard the original discussion.
+Each standard is a decision the owner has made about how to build software. Each one is written so that you can use it on its own.
 
 ## Domains
 
 - [code-design](code-design/principles.md): `code-01` to `code-07`. Reader context, entry points, locality, abstraction depth, naming, explicit data flow and comments.
 - [refactoring](refactoring/principles.md): `refactor-01` to `refactor-03`. Sharing repeated code, repeated special cases and deleting superseded code.
+- [product-development](product-development/principles.md): `product-01` to `product-03`. What to build first, putting it into use early and planning what comes next.
+- [architecture](architecture/principles.md): `architecture-01`. Which module boundaries to set at the start and which to leave until the code shows a need.
+- [distributed-systems](distributed-systems/principles.md): `distribution-01`. Payments whose outcome is unknown, retries and duplicate charges.
+- [security](security/principles.md): `security-01` to `security-02`. Limiting what access grants allow and how long they last, keeping credentials away from agents and granting preapproved low-risk access automatically.
+- [dependencies](dependencies/principles.md): `dependencies-01`. Choosing a library over hand-built code and checking that it is safe to trust.
+- [performance](performance/principles.md): `performance-01`. When a faster or lighter implementation is worth a loss in readability.
+- [testing](testing/principles.md): `testing-01`. Choosing which tests to write by the confidence they add.
 
 ## Finding a decision
 
@@ -13,15 +20,7 @@ Each standard is a decision the owner has made about how to build software. It c
 2. Compare your situation with `question` and `applies_when`. A matching term is a candidate and does not prove the decision applies. Take every record that could apply, since one situation can touch more than one decision.
 3. Open the `path` and find the line that contains exactly `## <id>`. Read to the next level-two heading, or to the end of the file. The index and that one section are enough for the normal decision.
 
-Each section has five headings, always in this order:
-
-- **Position**: the owner's decision, at the strength the owner gave it.
-- **Reasoning**: why the owner holds it.
-- **Scope and limits**: where it stops applying.
-- **Illustration**: an editorial example. It shows one way the decision might look and is never a rule.
-- **Basis**: what the owner stated, what a source supports and what is editorial inference.
-
-Positions are the owner's. Where text is interpretation by this repository's editors, it is marked editorial.
+Each principle is one or two sentences that can be used on their own, sometimes followed by a short example. An example shows one case and isn't an extra rule. Under each principle is a `Sources` link to its section in `references/sources.md`, in the same folder. That page says what the owner decided, what each source says and where a source supports only part of the principle. You don't need it to apply the principle.
 
 ## No matching position
 
@@ -34,11 +33,11 @@ Cite the repository revision, the path and the ID. For example: `engineering-sta
 ## Revising a decision
 
 - Keep the ID. Do not reuse an ID that has been retired.
-- A change to an owner's position needs the owner's decision. Editorial changes to reasoning, limits, illustrations and basis do not change the position and need review for accuracy.
-- Change the explanation in the section it belongs to, beside the decision it informs. Do not copy it into other sections or build a separate bibliography. If a comparison would interrupt the principle, move it to a file under that domain's `references` folder and keep its conclusion in the section.
-- Keep the five headings and their order. Label every illustration as an editorial example.
+- A change to the principle itself needs the owner's decision. A change to an example or to the sources page doesn't alter the principle, but it needs review for accuracy.
+- Lead with the principle. Write it so that it works without the example or the sources. Add an example only when it helps someone decide.
+- Put the evidence under the same ID in `references/sources.md`. Don't copy it into other sections or build a separate bibliography.
 - If the question, search terms or situation change, update the matching record in `index.json`. Keep policy out of the index. It routes a reader to a section and does not restate it.
-- Check that every ID in `index.json` matches exactly one `## <id>` heading and that every link resolves.
+- Check that every ID in `index.json` matches exactly one `## <id>` heading, that the same ID has a section in its domain's `references/sources.md` and that every link resolves.
 
 ## What this repository does not cover
 
