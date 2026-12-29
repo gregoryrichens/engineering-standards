@@ -4,16 +4,16 @@
     "category": "code-design",
     "path": "code-design/principles.md",
     "question": "How do I judge whether code, or a coding convention, is easy enough to understand and change, for people and for agents?",
-    "terms": ["readability", "comprehension", "cognitive load", "complexity", "context", "agent context", "token cost", "scattered code", "bloated code", "code review", "convention"],
-    "applies_when": "Judging whether a convention, abstraction or layout makes a change easier or harder to understand, reviewing code for complexity, or weighing how code is organised for human reviewers and coding agents."
+    "terms": ["readability", "comprehension", "cognitive load", "complexity", "context", "agent context", "scattered code", "bloated code", "code review", "convention"],
+    "applies_when": "Judging whether a convention or layout makes a change easier or harder to understand, reviewing code for complexity, or weighing how code is organised for people and coding agents."
   },
   {
     "id": "code-02",
     "category": "code-design",
     "path": "code-design/principles.md",
-    "question": "How should a main file, route handler or orchestrator be written, and when is a helper function worth extracting?",
-    "terms": ["entry point", "main file", "route handler", "controller", "orchestrator", "workflow", "extract function", "inline function", "helper function", "long function", "nested conditionals", "regular expression", "loop", "forwarding wrapper"],
-    "applies_when": "Writing or reviewing a main file, request handler or orchestrating function, deciding whether to extract a step into a function or module, or deciding whether to remove a function that only forwards a call."
+    "question": "How should a main file, route handler or orchestrator be written?",
+    "terms": ["entry point", "main file", "route handler", "controller", "orchestrator", "workflow", "extract function", "helper function", "long function", "nested conditionals", "regular expression", "loop"],
+    "applies_when": "Writing or reviewing a main file, request handler or orchestrating function, or deciding whether to extract a step into a function or module."
   },
   {
     "id": "code-03",
@@ -21,14 +21,14 @@
     "path": "code-design/principles.md",
     "question": "Where should related material live and when should it move into another file?",
     "terms": ["locality", "repository layout", "file organisation", "cohesion", "folder structure", "directory structure", "one function per file", "file size", "split a file", "utils folder", "shared code", "group by type", "feature folders"],
-    "applies_when": "Choosing a directory structure, locating supporting material, splitting a module or reviewing a proposed extraction, including deciding where documentation should sit relative to the decision it explains."
+    "applies_when": "Choosing a directory structure, locating supporting material, splitting a module or reviewing a proposed extraction."
   },
   {
     "id": "code-04",
     "category": "code-design",
     "path": "code-design/principles.md",
     "question": "How many layers of indirection are too many between an entry point and the code that does the work?",
-    "terms": ["abstraction depth", "indirection", "layers", "wrappers", "call chain", "hops", "tracing", "deep module", "forwarding function", "over-abstraction", "delegation"],
+    "terms": ["abstraction depth", "indirection", "layers", "wrappers", "call chain", "hops", "tracing", "forwarding function", "over-abstraction", "delegation"],
     "applies_when": "Adding or reviewing a wrapper, layer, adapter or delegating class, tracing how an operation reaches the code that executes it, or judging whether an abstraction is worth the extra step it adds."
   },
   {
@@ -36,15 +36,15 @@
     "category": "code-design",
     "path": "code-design/principles.md",
     "question": "How should I name a function so a caller knows what it does and what else it touches?",
-    "terms": ["naming", "function names", "method names", "side effects", "state change", "mutation", "I/O", "network call", "database access", "file access", "misleading name", "long names"],
-    "applies_when": "Naming or renaming a function, method or command, reviewing a name for hidden writes, network calls or other external effects, or weighing a long descriptive name against a short one."
+    "terms": ["naming", "function names", "method names", "side effects", "state change", "mutation", "I/O", "network call", "database access", "file access", "misleading name"],
+    "applies_when": "Naming or renaming a function, method or command, or reviewing a name for hidden writes, network calls or other external effects."
   },
   {
     "id": "code-06",
     "category": "code-design",
     "path": "code-design/principles.md",
     "question": "How should a function get the dependencies, configuration and state it needs?",
-    "terms": ["dependency injection", "global state", "singleton", "implicit context", "configuration", "environment variables", "hidden dependencies", "typed arguments", "static analysis", "parameters", "dynamic lookup"],
+    "terms": ["dependency injection", "global state", "singleton", "implicit context", "configuration", "environment variables", "hidden dependencies", "typed arguments", "parameters", "dynamic lookup"],
     "applies_when": "Passing configuration, clients or state into a function or class, reviewing use of globals, singletons, context objects, environment lookups or run-time lookup, or deciding how to make an operation's inputs visible."
   },
   {
@@ -52,47 +52,47 @@
     "category": "code-design",
     "path": "code-design/principles.md",
     "question": "When should I write a comment, and what should I try first?",
-    "terms": ["comments", "code comments", "docstrings", "documentation comments", "interface comments", "commenting", "explain code", "regex explanation", "complex algorithm", "self-documenting code", "API documentation"],
-    "applies_when": "Deciding whether to add, keep or remove a comment, reviewing comments in a change, explaining a difficult algorithm or pattern, or documenting something a caller must do that the interface does not show."
+    "terms": ["comments", "code comments", "docstrings", "documentation comments", "interface comments", "commenting", "explain code", "self-documenting code"],
+    "applies_when": "Deciding whether to add, keep or remove a comment, reviewing comments in a change, or documenting something a caller must do that the interface does not show."
   },
   {
     "id": "refactor-01",
     "category": "refactoring",
     "path": "refactoring/principles.md",
     "question": "Should I extract this repeated code into something shared, or is it fine to leave the copies?",
-    "terms": ["duplication", "duplicated code", "repeated code", "copy and paste", "copy-paste", "DRY", "shared helper", "shared code", "extract shared logic", "similar code", "code reuse", "premature abstraction", "forwarding wrapper"],
-    "applies_when": "Noticing the same logic in more than one place, deciding whether to pull it into a shared function or module or leave the copies, or reviewing a proposed helper for repeated code that may only look alike or only forward a call."
+    "terms": ["duplication", "duplicated code", "repeated code", "copy and paste", "copy-paste", "DRY", "shared helper", "shared code", "extract shared logic", "similar code", "code reuse"],
+    "applies_when": "Noticing the same logic in more than one place, or deciding whether to pull it into a shared function or module or leave the copies."
   },
   {
     "id": "refactor-02",
     "category": "refactoring",
     "path": "refactoring/principles.md",
     "question": "I keep adding special cases for edge cases. Should I add another, or is the design wrong?",
-    "terms": ["edge case", "special case", "workaround", "hack", "boolean flag", "extra flag", "brittle code", "patch on patch", "growing if-statements", "exceptions to the rule", "redesign", "wrong model", "over-engineering", "speculative generality"],
-    "applies_when": "About to add yet another special case, flag or exception to code that has already needed several, deciding whether to patch or reconsider the underlying model, or weighing a general mechanism against evidence of repeated failures."
+    "terms": ["edge case", "special case", "workaround", "hack", "boolean flag", "extra flag", "brittle code", "patch on patch", "growing if-statements", "exceptions to the rule", "redesign", "wrong model"],
+    "applies_when": "About to add yet another special case, flag or exception to code that has already needed several, or deciding whether to patch or reconsider the underlying model."
   },
   {
     "id": "refactor-03",
     "category": "refactoring",
     "path": "refactoring/principles.md",
     "question": "Should I delete the old implementation once the new one works, or keep it?",
-    "terms": ["dead code", "old implementation", "legacy code", "superseded code", "deprecated", "delete", "remove old code", "migration", "keep as fallback", "commented-out code", "public method", "backwards compatibility", "breaking change", "external consumers"],
-    "applies_when": "Replacing an implementation and deciding whether to remove the old one, reviewing leftover or unused code after a migration, or judging whether anyone outside the codebase might still call code that is declared public."
+    "terms": ["dead code", "old implementation", "legacy code", "superseded code", "deprecated", "delete", "remove old code", "migration", "keep as fallback", "commented-out code", "backwards compatibility", "breaking change", "external consumers"],
+    "applies_when": "Replacing an implementation and deciding whether to remove the old one, reviewing leftover or unused code after a migration, or judging whether anyone outside the codebase might still call it."
   },
   {
     "id": "product-01",
     "category": "product-development",
     "path": "product-development/principles.md",
-    "question": "What should the first working version of a product include, and how do I tell a first integration, an experiment and a release we have promised apart?",
-    "terms": ["walking skeleton", "first release", "MVP", "minimum viable product", "skateboard", "spike", "prototype", "proof of concept", "first integration", "end-to-end", "thin slice", "agreed scope", "cutting scope", "early adopters"],
-    "applies_when": "Planning or reviewing the first version of a product, deciding whether a thin demo, prototype or spike counts as the first release, or responding to a proposal to drop an agreed feature to ship sooner."
+    "question": "What should the first working version of a product include?",
+    "terms": ["walking skeleton", "first release", "first integration", "end-to-end", "thin slice", "agreed scope", "cutting scope"],
+    "applies_when": "Planning or reviewing the first version of a product, or responding to a proposal to drop an agreed feature to ship sooner."
   },
   {
     "id": "product-02",
     "category": "product-development",
     "path": "product-development/principles.md",
     "question": "How much should we plan before building, and when should we put the product in front of real users?",
-    "terms": ["bias to action", "analysis paralysis", "upfront planning", "big design up front", "early release", "beta", "user feedback", "feedback loop", "iterate", "MVP", "objectives", "standards", "time to market"],
+    "terms": ["bias to action", "analysis paralysis", "upfront planning", "big design up front", "early release", "beta", "user feedback", "feedback loop", "iterate", "objectives", "standards", "time to market"],
     "applies_when": "Deciding how much specification, design or standard-setting to finish before building, whether a product is ready for its first users, or whether preparation is delaying what the team could learn from use."
   },
   {
@@ -100,63 +100,63 @@
     "category": "product-development",
     "path": "product-development/principles.md",
     "question": "What should we plan for after the first release, and how do we keep the plan useful as we learn?",
-    "terms": ["roadmap", "product roadmap", "backlog", "next milestone", "improvements", "new features", "existing features", "regression", "existing user journeys", "incremental delivery", "release plan", "re-planning"],
-    "applies_when": "Planning the work that follows a first release, deciding whether a milestone improves existing features or adds new ones, protecting journeys users already rely on, or revising a roadmap after early feedback."
+    "terms": ["roadmap", "product roadmap", "backlog", "next milestone", "improvements", "new features", "incremental delivery", "release plan", "re-planning"],
+    "applies_when": "Planning the work that follows a first release, deciding whether a milestone improves existing features or adds new ones, or revising a roadmap after early feedback."
   },
   {
     "id": "architecture-01",
     "category": "architecture",
     "path": "architecture/principles.md",
     "question": "Which module or domain boundaries should I draw before I start building, and which should I leave until the code shows I need them?",
-    "terms": ["module boundaries", "domain boundaries", "bounded context", "decomposition", "modularisation", "information hiding", "hidden decision", "premature abstraction", "speculative module", "interface promise", "leaky abstraction", "anticorruption layer", "upstream and downstream", "ports and adapters", "adapter", "deployment topology"],
-    "applies_when": "Dividing a new system or feature into parts, deciding whether to create or split a module, reviewing an interface for promises its callers don't need, or deciding whether to translate between two areas or put an adapter around a technology."
+    "terms": ["module boundaries", "domain boundaries", "bounded context", "decomposition", "modularisation", "premature abstraction", "speculative module", "deployment topology"],
+    "applies_when": "Dividing a new system or feature into parts, or deciding whether to create or split a module."
   },
   {
     "id": "distribution-01",
     "category": "distributed-systems",
     "path": "distributed-systems/principles.md",
     "question": "A payment request timed out or I never got a response. Should I retry it, and what should I tell the user?",
-    "terms": ["payment timeout", "retry payment", "double charge", "duplicate charge", "charged twice", "idempotency key", "idempotent request", "unknown outcome", "lost response", "network timeout", "payment provider", "payment gateway", "automatic retries", "SDK retries", "pending payment", "payment status", "reconciliation", "transaction rollback", "serialization failure", "remote side effect"],
-    "applies_when": "Handling a payment, or another call to an outside service, that timed out, lost its connection or crashed before reporting a result, deciding whether to send it again, choosing what the user sees in the meantime, or relying on idempotency keys or a client library's automatic retries to prevent a duplicate."
+    "terms": ["payment timeout", "retry payment", "double charge", "duplicate charge", "charged twice", "unknown outcome", "lost response", "network timeout", "payment provider", "payment gateway", "pending payment", "payment status", "reconciliation"],
+    "applies_when": "Handling a payment that timed out, lost its connection or crashed before reporting a result, deciding whether to send it again, or choosing what the user sees in the meantime."
   },
   {
     "id": "security-01",
     "category": "security",
     "path": "security/principles.md",
     "question": "How much access should an agent or service get, for how long, and how do I keep passwords, API keys and tokens away from an agent?",
-    "terms": ["least privilege", "just-in-time access", "zero standing privileges", "permissions", "access control", "admin access", "service account", "credentials", "secrets", "API key", "token", "password", "short-lived credentials", "credential expiry", "secrets in logs", "agent context", "secrets management"],
-    "applies_when": "Giving an agent or service access to infrastructure, choosing how broad a permission is or how long it lasts, deciding where a credential is stored or who can read it, or reviewing a setup where an agent can read a key, token or password."
+    "terms": ["least privilege", "just-in-time access", "zero standing privileges", "permissions", "access control", "service account", "credentials", "secrets", "API key", "token", "password", "short-lived credentials", "credential expiry", "agent context"],
+    "applies_when": "Giving an agent or service access to infrastructure, choosing how broad a permission is or how long it lasts, or reviewing a setup where an agent can read a key, token or password."
   },
   {
     "id": "security-02",
     "category": "security",
     "path": "security/principles.md",
     "question": "Does every access request from an agent need a person to approve it, or can some be granted automatically?",
-    "terms": ["automatic approval", "auto-approve", "approval prompts", "permission prompts", "human approval", "interruptions", "preapproved actions", "low-risk actions", "access policy", "authorisation", "deny by default", "revocation", "cached permissions", "standing access", "admin access"],
-    "applies_when": "Deciding which agent requests can be granted without asking a person, designing or reviewing an access policy or approval flow for agents, or checking that automatic grants stay within policy and stop when access is revoked."
+    "terms": ["automatic approval", "auto-approve", "approval prompts", "permission prompts", "human approval", "interruptions", "preapproved actions", "low-risk actions", "access policy", "authorisation", "deny by default"],
+    "applies_when": "Deciding which agent requests can be granted without asking a person, designing or reviewing an access policy or approval flow for agents, or checking that automatic grants stay within policy."
   },
   {
     "id": "dependencies-01",
     "category": "dependencies",
     "path": "dependencies/principles.md",
     "question": "Should I use a library for this or write it myself, and how do I judge whether a library is safe to depend on?",
-    "terms": ["library", "package", "third-party code", "dependency", "npm", "PyPI", "build or buy", "reinvent the wheel", "popular package", "stars", "downloads", "abandoned", "unmaintained", "vulnerability", "security advisory", "CVE", "transitive dependency", "Scorecard"],
-    "applies_when": "Choosing between an existing library and writing the code yourself, comparing candidate packages, judging whether a popular or rarely updated package is safe to adopt, or checking a package and the packages it depends on for known vulnerabilities."
+    "terms": ["library", "package", "third-party code", "dependency", "npm", "PyPI", "build or buy", "reinvent the wheel", "popular package", "stars", "downloads", "vulnerability", "security advisory", "CVE"],
+    "applies_when": "Choosing between an existing library and writing the code yourself, comparing candidate packages, judging whether a popular package is safe to adopt, or checking a package for known vulnerabilities."
   },
   {
     "id": "performance-01",
     "category": "performance",
     "path": "performance/principles.md",
-    "question": "Is it worth making this code faster or lighter on memory if the faster version is harder to read, and when should I measure first?",
-    "terms": ["performance", "optimisation", "optimization", "slow code", "faster", "speed", "time complexity", "storage complexity", "memory use", "big O", "premature optimisation", "profiling", "benchmark", "measure", "hot path", "caching", "readability trade-off"],
+    "question": "Is it worth making this code faster or lighter on memory if the faster version is harder to read?",
+    "terms": ["performance", "optimisation", "optimization", "slow code", "faster", "speed", "time complexity", "storage complexity", "memory use", "big O", "premature optimisation", "caching", "readability trade-off"],
     "applies_when": "Choosing between a simpler and a faster or more compact implementation, being asked to optimise code, or reviewing a change that trades readability for speed or lower memory use."
   },
   {
     "id": "testing-01",
     "category": "testing",
     "path": "testing/principles.md",
-    "question": "Which tests should I write for a feature, and how do I tell a test worth keeping from one that only adds maintenance?",
-    "terms": ["tests", "test strategy", "what to test", "edge cases", "test coverage", "coverage target", "brittle tests", "flaky tests", "false alarms", "user flow", "end-to-end test", "implementation details", "test review", "regression test"],
-    "applies_when": "Deciding which tests to write for a new feature, reviewing a change for too many or too few tests, being asked to hit a coverage percentage, or finding that tests break whenever internal code is refactored."
+    "question": "Which tests should I write for a feature, and how do I tell whether a test is worth keeping?",
+    "terms": ["tests", "test strategy", "what to test", "edge cases", "user flow", "end-to-end test", "test review"],
+    "applies_when": "Deciding which tests to write for a new feature, or reviewing a change for too many or too few tests."
   }
 ]
