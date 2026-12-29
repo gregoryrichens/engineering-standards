@@ -2,43 +2,29 @@
 
 ## code-01
 
-The owner's judgement is that an agent repeatedly locating and loading related context is a cost worth weighing. Neither source measures that cost.
-
-- [Google, What to look for in a code review, Complexity](https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/reviewer/looking-for.md#L46-L61): code is too complex when readers can't understand it quickly, or when developers are likely to introduce bugs as they change it.
-- [Ousterhout, *A Philosophy of Software Design*, 2nd ed., §6.4, pp. 43–44](https://web.stanford.edu/~ouster/cgi-bin/aposd2ndEdExtract.pdf#page=7): in his text editor example, the person writing the user interface has to read the text class to predict what a key press does. If the interface author chooses which text is affected instead, they no longer need to read it, which shows how to reduce what a reader has to know.
+- [Google, What to look for in a code review, Complexity](https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/reviewer/looking-for.md#L46-L61). Code is too complex if people can't understand it quickly or are likely to introduce bugs when they change it.
+- [Ousterhout, *A Philosophy of Software Design*, 2nd ed., §6.4, pp. 43–44](https://web.stanford.edu/~ouster/cgi-bin/aposd2ndEdExtract.pdf#page=7). It uses a text editor to show how a better interface means a developer no longer has to read another class to know what a key press will do.
 
 ## code-02
 
-- [Fowler, Extract Function](https://refactoring.com/catalog/extractFunction.html): the details of printing an invoice move into a named function. This supports moving mechanics out of the code that coordinates the work.
-- [Fowler, Inline Function](https://refactoring.com/catalog/inlineFunction.html): a function whose body only restates a comparison is removed. This is the opposite move to Extract Function, so it supports the principle only in showing that a function must add something to be worth having.
-- [Parnas, On the Criteria To Be Used in Decomposing Systems into Modules](https://doi.org/10.1145/361598.361623), pp. 1056 and 1058, "The Criteria" and "Conclusion": the order in which steps run is separate from who takes responsibility for a decision that may change. The steps an entry point lists therefore don't each need a module of their own.
+- [Fowler, Extract Function](https://refactoring.com/catalog/extractFunction.html). It shows how to move the details of printing an invoice into a function with a clear name.
+- [Fowler, Inline Function](https://refactoring.com/catalog/inlineFunction.html). It shows a small function being replaced by its own body, which reads as clearly as the name did.
+- [Parnas, On the Criteria To Be Used in Decomposing Systems into Modules](https://doi.org/10.1145/361598.361623), pp. 1056 and 1058, "The Criteria" and "Conclusion". It explains why the steps of a process don't each need a module of their own.
 
 ## code-03
 
-The 150–200 line range is the owner's own number, and no outside source supports it.
-
-- [Ousterhout, 2nd ed., §§9.8–9.9, p. 76](https://web.stanford.edu/~ouster/cgi-bin/aposd2ndEdExtract.pdf#page=14): when several functions depend closely on each other, a reader has to learn all of them anyway, so one cohesive implementation can be easier to follow than several pieces. Splitting by length alone can therefore increase total complexity. He was writing about functions and modules, not files.
-- [Parnas, On the Criteria To Be Used in Decomposing Systems into Modules, pp. 1054–1056](https://doi.org/10.1145/361598.361623), "What Is Modularization?", "Changeability" and "Comprehensibility": in his first design for a keyword index, several stages depend on how a line of text is stored, so a change to the storage changes all of them. A single module that owns the storage prevents that.
+- [Ousterhout, 2nd ed., §§9.8–9.9, p. 76](https://web.stanford.edu/~ouster/cgi-bin/aposd2ndEdExtract.pdf#page=14). It explains why closely related functions can be easier to understand together than split into smaller pieces.
+- [Parnas, On the Criteria To Be Used in Decomposing Systems into Modules, pp. 1054–1056](https://doi.org/10.1145/361598.361623), "What Is Modularization?", "Changeability" and "Comprehensibility". It shows how several parts of a program have to change together when they all depend on how the same data is stored.
 
 ## code-04
 
-The limit of three hops is the owner's own and doesn't come from published research.
-
-- [Ousterhout, 2nd ed., §9.8, p. 76](https://web.stanford.edu/~ouster/cgi-bin/aposd2ndEdExtract.pdf#page=14): he prefers depth to brevity when a split would leave pieces that can't be understood separately. His idea of depth is how much work a module hides, while the owner's limit is how far a reader has to travel, so the passage supports putting complexity inside a module but not the limit of three.
+- [Ousterhout, 2nd ed., §9.8, p. 76](https://web.stanford.edu/~ouster/cgi-bin/aposd2ndEdExtract.pdf#page=14). It explains why splitting code into smaller pieces doesn't help if you still have to read all of them to understand any one.
 
 ## code-05
 
-That a name must show state changes and outside access, even when it gets longer, is the owner's decision.
-
-- [Google, What to look for in a code review, Naming](https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/reviewer/looking-for.md#L82-L86): a name should be long enough to communicate what the item is or does, without being so long that it becomes hard to read. It doesn't say which effects a name has to show.
-
-## code-06
-
-This is the owner's own decision and cites no outside source.
+- [Google, What to look for in a code review, Naming](https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/reviewer/looking-for.md#L82-L86). A name should be long enough to say what something is or does, but short enough to read easily.
 
 ## code-07
 
-The owner is stricter about comments than Google and Ousterhout.
-
-- [Google, What to look for in a code review, Comments](https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/reviewer/looking-for.md#L88-L105): it encourages simplifying code before commenting on it, and keeps comments mainly for information that code can't express. It accepts comments that explain difficult algorithms or regular expressions, whereas the owner wants a clearer structure or name tried first.
-- [Ousterhout, 2nd ed., §12.6, p. 100](https://web.stanford.edu/~ouster/cgi-bin/aposd2ndEdExtract.pdf#page=16): a good interface comment can save a caller from reading a method's body, and putting a whole contract into a name can make code harder to read. He is more favourable to interface comments than the owner is.
+- [Google, What to look for in a code review, Comments](https://github.com/google/eng-practices/blob/3bb3ec25b3b0199f4940b1aa75f0ac5c5753301c/review/reviewer/looking-for.md#L88-L105). It recommends making code simpler before adding a comment to explain it. It also accepts comments that explain regular expressions and difficult algorithms.
+- [Ousterhout, 2nd ed., §12.6, p. 100](https://web.stanford.edu/~ouster/cgi-bin/aposd2ndEdExtract.pdf#page=16). It makes the case for comments that let someone use a method without reading its code.
